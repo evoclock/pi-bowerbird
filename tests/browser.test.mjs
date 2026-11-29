@@ -6,6 +6,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { copyFileSync, existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync } from "node:fs";
+import { rm } from "node:fs/promises";
 import os from "node:os";
 import { createServer } from "node:http";
 import { once } from "node:events";
@@ -23,6 +24,7 @@ async function withBrowser(fn) {
   const port = 9300 + Math.floor(Math.random() * 500);
   const profile = mkdtempSync(path.join(scratch, "chrome-prof-"));
   const chrome = spawn(CHROME, ["--headless=new", "--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu", `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, "about:blank"], { stdio: "ignore" });
+  const exited = once(chrome, "exit");
   try {
     let wsUrl;
     for (let i = 0; i < 150 && !wsUrl; i++) {
@@ -40,12 +42,15 @@ async function withBrowser(fn) {
     send.events = events;
     await send("Page.enable");
     await send("Emulation.setDeviceMetricsOverride", { width: 1400, height: 1000, deviceScaleFactor: 1, mobile: false });
-    try { await fn(send); } finally { ws.close(); }
+    try { await fn(send); } finally {
+      await Promise.race([send("Browser.close"), exited]);
+      await exited;
+      ws.close();
+    }
   } finally {
-    const exited = once(chrome, "exit");
-    chrome.kill();
+    if (chrome.exitCode === null) chrome.kill();
     await exited;
-    rmSync(profile, { recursive: true, force: true });
+    await rm(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
   }
 }
 
