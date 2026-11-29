@@ -28,7 +28,7 @@ Same diagram in isometric view:
 - **Built versus planned.** Each component can show whether it is built, partial, or planned, kept current from git by an optional pre-commit hook.
 - **Statecharts that check themselves.** Unreachable states, dead ends, and ambiguous events are flagged and drawn on the chart. The same file exports a TLA+ spec and Given/When/Then paths.
 - **Click through to code.** The HTML page opens a details drawer for each component, with links to the real files.
-- **Room to explore.** Zoom, pan, fit, fullscreen, and a minimap in every HTML page. With `--embed-font`, HTML embeds a local Geist font so it works offline.
+- **Room to explore.** Zoom, pan, fit, fullscreen, and a minimap in every HTML page. HTML ships with local Geist Sans assets by default, with no font CDN. Keep `fonts.css`, the WOFF2 files, and `OFL.txt` beside the HTML when publishing. `--embed-font` optionally inlines a local font instead.
 
 ## Modes
 
@@ -77,7 +77,9 @@ PNG and WebP export use `rsvg-convert` and `cwebp`:
 brew install librsvg webp
 ```
 
-For Geist Sans in rasters and embedded SVGs:
+HTML includes packaged Geist Sans and needs no font installation. The bundled Geist Sans v1.9.2 fonts use the SIL Open Font License 1.1 in `fonts/geist/OFL.txt`; the package remains MIT-licensed.
+
+Optionally install Geist Sans for SVG/raster embedding with `--embed-font`:
 
 ```sh
 brew install --cask font-geist

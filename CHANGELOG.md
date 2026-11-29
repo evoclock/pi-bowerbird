@@ -5,6 +5,9 @@ All notable changes to `@evoclock/pi-bowerbird` are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+### Changed
+- Bundle Geist Sans WOFF2 fonts and their OFL license. HTML and the committed gallery use local font assets instead of a font CDN; `--embed-font` remains opt-in.
+
 ## [0.3.2] - 2026-11-22
 
 ### Fixed
