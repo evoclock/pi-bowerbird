@@ -1,13 +1,15 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, writeFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
+import { tmpdir } from "node:os";
 import { execFileSync } from "node:child_process";
 import { writePlanFile } from "../lib/plan-file.mjs";
 
 // Why: hooks must call the same deterministic file adapter as the command, without a model.
-test("file API and CLI produce the same bytes, then preserve them on repeat", () => {
-  const dir = mkdtempSync(join(process.cwd(), ".plan-api-test-"));
+test("file API and CLI produce the same bytes, then preserve them on repeat", (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "bowerbird-plan-api-test-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
   const tasksPath = join(dir, "tasks.md");
   const prsPath = join(dir, "prs.json");
   const apiOut = join(dir, "api.bower.json");
@@ -27,8 +29,9 @@ test("file API and CLI produce the same bytes, then preserve them on repeat", ()
 });
 
 // Why: the API must never overwrite a different cache without explicit update.
-test("file API refuses conflicting output and inputs", () => {
-  const dir = mkdtempSync(join(process.cwd(), ".plan-api-test-"));
+test("file API refuses conflicting output and inputs", (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "bowerbird-plan-api-test-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
   const tasksPath = join(dir, "tasks.md");
   const outPath = join(dir, "diagram.bower.json");
   writeFileSync(tasksPath, "### T01. Entry\n");

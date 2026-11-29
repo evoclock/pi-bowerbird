@@ -5,7 +5,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
-import { copyFileSync, existsSync, mkdtempSync, mkdirSync } from "node:fs";
+import { copyFileSync, existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync } from "node:fs";
+import os from "node:os";
+import { createServer } from "node:http";
+import { once } from "node:events";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { build } from "../lib/export.mjs";
@@ -16,8 +19,7 @@ const repo = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function withBrowser(fn) {
-  const scratch = path.join(repo, "deprecated");
-  mkdirSync(scratch, { recursive: true });
+  const scratch = process.env.TMPDIR ?? os.tmpdir();
   const port = 9300 + Math.floor(Math.random() * 500);
   const profile = mkdtempSync(path.join(scratch, "chrome-prof-"));
   const chrome = spawn(CHROME, ["--headless=new", "--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu", `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, "about:blank"], { stdio: "ignore" });
@@ -32,13 +34,18 @@ async function withBrowser(fn) {
     await new Promise((r) => ws.addEventListener("open", r, { once: true }));
     let id = 0;
     const waiting = new Map();
-    ws.addEventListener("message", (m) => { const d = JSON.parse(m.data); if (d.id && waiting.has(d.id)) { waiting.get(d.id)(d); waiting.delete(d.id); } });
+    const events = [];
+    ws.addEventListener("message", (m) => { const d = JSON.parse(m.data); if (d.method) events.push(d); if (d.id && waiting.has(d.id)) { waiting.get(d.id)(d); waiting.delete(d.id); } });
     const send = (method, params = {}) => new Promise((r) => { const i = ++id; waiting.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); });
+    send.events = events;
     await send("Page.enable");
     await send("Emulation.setDeviceMetricsOverride", { width: 1400, height: 1000, deviceScaleFactor: 1, mobile: false });
     try { await fn(send); } finally { ws.close(); }
   } finally {
+    const exited = once(chrome, "exit");
     chrome.kill();
+    await exited;
+    rmSync(profile, { recursive: true, force: true });
   }
 }
 
@@ -171,4 +178,121 @@ test("standalone composition switches groups and returns in one browser document
       }
     }
   });
+});
+
+const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'none'";
+
+test("default viewer works under a strict same-origin CSP at desktop and mobile widths", { skip: !existsSync(CHROME) && "Chrome not installed" }, async () => {
+  const out = mkdtempSync(path.join(os.tmpdir(), "bowerbird-csp-"));
+  const server = createServer((req, res) => {
+    try {
+      if (req.url === "/favicon.ico") { res.writeHead(204); res.end(); return; }
+      const pathname = new URL(req.url, "http://localhost").pathname;
+      const file = pathname.startsWith("/gallery/") ? path.join(repo, "examples", pathname) : path.join(out, path.basename(pathname));
+      const type = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".woff2": "font/woff2" }[path.extname(file)];
+      const content = readFileSync(file);
+      res.writeHead(200, { "Content-Security-Policy": CSP, "Content-Type": type ?? "text/plain" });
+      res.end(content);
+    } catch { res.writeHead(404); res.end(); }
+  });
+  try {
+    await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+    const origin = `http://127.0.0.1:${server.address().port}`;
+    await withBrowser(async (send) => {
+      await send("Log.enable");
+      await send("Runtime.enable");
+      await send("Page.addScriptToEvaluateOnNewDocument", { source: `localStorage.clear(); window.cspViolations = []; document.addEventListener('securitypolicyviolation', e => cspViolations.push({ directive: e.violatedDirective, blocked: e.blockedURI }));` });
+      const evaluate = async (expression) => {
+        const result = await send("Runtime.evaluate", { expression, returnByValue: true, awaitPromise: true });
+        assert.equal(result.result.exceptionDetails, undefined, JSON.stringify(result.result.exceptionDetails));
+        return result.result.result.value;
+      };
+      for (const style of ["restrained", "expressive"]) {
+        await build(path.join(repo, "examples/bowerbird.bower.json"), { outDir: out, formats: ["html"], style });
+        await send("Network.enable");
+        await send("Network.setCacheDisabled", { cacheDisabled: true });
+        for (const view of ["flat", "iso"]) for (const width of [1400, 390]) {
+          await send("Emulation.setDeviceMetricsOverride", { width, height: 1000, deviceScaleFactor: 1, mobile: false });
+          send.events.length = 0;
+          await send("Page.navigate", { url: `${origin}/bowerbird.${view}.html?style=${style}&w=${width}` });
+          await sleep(900);
+          await evaluate(`document.fonts.ready`);
+          const before = await evaluate(`(() => {
+            const image = document.getElementById('minimap-img');
+            const font = [...document.fonts].find(f => f.family === 'Geist' && f.weight === '400');
+            return { violations: cspViolations, margin: getComputedStyle(document.body).margin, position: getComputedStyle(document.querySelector('.toolbar')).position,
+              font: font?.status, loaded: document.fonts.check('15px Geist'), src: image.src, imageLoaded: image.complete && image.naturalWidth > 0,
+              theme: document.documentElement.dataset.theme, zoom: document.getElementById('viewport').style.transform,
+              glowDashes: [...document.querySelectorAll('.bb-edge-glow')].map(path => getComputedStyle(path).strokeDasharray) };
+          })()`);
+          assert.deepEqual(before.violations, []);
+          assert.equal(before.margin, "0px");
+          assert.equal(before.position, "sticky");
+          assert.equal(before.font, "loaded");
+          assert.equal(before.loaded, true);
+          assert.ok(before.src.startsWith(origin + "/") && !before.src.startsWith("data:"));
+          assert.equal(before.imageLoaded, true);
+          assert.ok(before.zoom.includes("scale("));
+          assert.ok(before.glowDashes.every(dash => dash === "none"), "expressive glow paths stay solid");
+          await evaluate(`document.getElementById('theme').click()`);
+          await sleep(200);
+          assert.notEqual(await evaluate(`document.documentElement.dataset.theme`), before.theme);
+          assert.match(await evaluate(`document.getElementById('minimap-img').src`), /\.light\.svg$/);
+          if (style === "restrained" && view === "flat") {
+            const fill = await evaluate(`getComputedStyle(document.querySelector('.bb-node.cat-sage .bb-node-box')).fill`);
+            await evaluate(`document.getElementById('light-flat-fill').click()`);
+            await sleep(150);
+            assert.notEqual(await evaluate(`getComputedStyle(document.querySelector('.bb-node.cat-sage .bb-node-box')).fill`), fill);
+            assert.match(await evaluate(`document.getElementById('minimap-img').src`), /\.light-filled\.svg$/);
+          }
+          await evaluate(`window.exportClicks = []; window.exportBlobs = [];
+            HTMLAnchorElement.prototype.click = function () { exportClicks.push({ href: this.href, name: this.download }); };
+            const originalToBlob = HTMLCanvasElement.prototype.toBlob;
+            HTMLCanvasElement.prototype.toBlob = function (callback, ...args) {
+              return originalToBlob.call(this, blob => { exportBlobs.push({ type: blob?.type, size: blob?.size }); callback(blob); }, ...args);
+            };
+            const select = document.getElementById('export');
+            select.value = 'svg'; select.dispatchEvent(new Event('change'));
+            select.value = 'png'; select.dispatchEvent(new Event('change'));
+            select.value = 'webp'; select.dispatchEvent(new Event('change'));`);
+          for (let attempt = 0; attempt < 50 && await evaluate(`exportClicks.length`) < 3; attempt++) await sleep(100);
+          const exports = await evaluate(`({ clicks: exportClicks, blobs: exportBlobs })`);
+          assert.equal(exports.clicks.length, 3);
+          assert.ok(exports.clicks[0].href.startsWith(origin + "/"));
+          assert.deepEqual(exports.blobs.map(blob => blob.type).sort(), ["image/png", "image/webp"]);
+          assert.ok(exports.blobs.every(blob => blob.size > 100));
+          assert.deepEqual(await evaluate(`cspViolations`), []);
+          const loadedUrls = send.events.filter(event => event.method === "Network.responseReceived").map(event => event.params.response.url);
+          assert.ok(loadedUrls.some(url => url.endsWith('/fonts.css')));
+          assert.ok(loadedUrls.some(url => url.endsWith('/Geist-Regular.woff2')));
+          const errors = send.events.filter(e => e.method === "Runtime.exceptionThrown" || (e.method === "Log.entryAdded" && (e.params.entry.source === "security" || e.params.entry.level === "error")));
+          assert.deepEqual(errors, []);
+          console.log(JSON.stringify({ style, view, width, ...before, themeToggle: true, exports: exports.blobs }));
+        }
+      }
+      for (const mode of ["flat-lr", "flat-td", "iso-lr", "iso-td", "expressive"]) {
+        for (const name of mode === "expressive" ? ["bowerbird"] : ["bowerbird", "pi-packages", "proposal-to-merge"]) {
+          send.events.length = 0;
+          await send("Page.navigate", { url: `${origin}/gallery/${mode}/${name}.html` });
+          await sleep(300);
+          const selector = mode.startsWith("iso") ? ".iso-roof" : ".bb-node-box";
+          const fill = await evaluate(`getComputedStyle(document.querySelector('${selector}')).fill`);
+          await evaluate(`document.getElementById('theme').click()`);
+          await sleep(200);
+          assert.notEqual(await evaluate(`getComputedStyle(document.querySelector('${selector}')).fill`), fill, `${mode}/${name}: light palette applies`);
+          assert.equal(await evaluate(`document.getElementById('minimap-img').complete && document.getElementById('minimap-img').naturalWidth > 0`), true);
+          assert.deepEqual(await evaluate(`cspViolations`), []);
+          assert.deepEqual(send.events.filter(e => e.method === "Runtime.exceptionThrown" || e.method === "Log.entryAdded" && e.params.entry.source === "security"), []);
+        }
+      }
+      await send("Page.navigate", { url: `${origin}/gallery/index.html` });
+      await sleep(300);
+      assert.equal(await evaluate(`document.querySelectorAll('figure').length`), 12);
+      assert.equal(await evaluate(`document.getElementById('t').click(); document.documentElement.dataset.theme`), "light");
+      assert.deepEqual(await evaluate(`cspViolations`), []);
+    });
+  } finally {
+    await new Promise((resolve) => server.close(resolve));
+    rmSync(out, { recursive: true, force: true });
+  }
 });

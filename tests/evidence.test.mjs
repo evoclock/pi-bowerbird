@@ -6,7 +6,7 @@ import { normalise, BowerError, statusSummary } from "../lib/model.mjs";
 import { evidenceExtension } from "../lib/evidence.mjs";
 import { layout } from "../lib/layout.mjs";
 import { renderSvg } from "../lib/render-svg.mjs";
-import { renderHtml } from "../lib/render-html.mjs";
+import { renderHtmlBundle } from "../lib/render-html.mjs";
 import { loadTheme } from "../lib/themes.mjs";
 import { syncFile } from "../lib/status.mjs";
 import { loadDiagram } from "../lib/export.mjs";
@@ -41,11 +41,11 @@ test("mixed marks keep distinct grouped rule labels and build status", () => {
     assert.doesNotMatch(svg, /class="[^"]*has-finding/);
     assert.match(svg, /status-implemented/);
   }
-  const html = renderHtml(m, lay, { light, dark });
+  const { html, assets } = renderHtmlBundle(m, lay, { light, dark });
   assert.match(html, /aria-label="Supplied evidence"/);
   assert.match(html, /href="records\/b.json"/);
   assert.match(html, /tabindex="0" role="button"/);
-  assert.match(html, /e.key === "Enter" \|\| e.key === " "/);
+  assert.match(assets["diagram.viewer.js"], /e.key === "Enter" \|\| e.key === " "/);
 });
 
 test("the diagram loader registers evidence for flat and isometric views", () => {
