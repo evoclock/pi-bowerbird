@@ -110,7 +110,7 @@ test("HTML keeps details as real <details> cards and rewrites repo links", () =>
   const html = renderHtml(m, layout(m), { light, dark, repoRoot: "/r", outDir: "/r/docs/diagrams", basename: "bowerbird" });
   assert.equal((html.match(/<details class="card"/g) ?? []).length, m.nodes.length);
   assert.match(html, /href="\.\.\/\.\.\/lib\/model\.mjs"/);
-  assert.match(html, /family=Geist/);
+  assert.match(html, /href="fonts\.css"/);
 });
 
 test("HTML client script is valid JavaScript", () => {
@@ -174,7 +174,7 @@ test("build and CLI render default to dual output and honor explicit view", asyn
   const file = fileURLToPath(new URL("../examples/bowerbird.bower.json", import.meta.url));
   const result = await build(file, { outDir: out, formats: ["html", "svg"] });
   for (const view of ["flat", "iso"]) for (const ext of ["html", "dark.svg", "light.svg"]) assert.ok(existsSync(`${out}/bowerbird.${view}.${ext}`), `${view}.${ext}`);
-  assert.equal(result.written.length, 8);
+  assert.equal(result.written.length, 13);
   assert.match(embedSnippets(file, { outDir: out, repoRoot: out }), /bowerbird.flat.dark.svg/);
   assert.match(embedSnippets(file, { outDir: out, repoRoot: out }), /bowerbird.iso.html/);
   const cli = spawnSync(process.execPath, [fileURLToPath(new URL("../bin/bowerbird.mjs", import.meta.url)), "render", file, "--out", out, "--formats", "svg", "--light-flat-fill", "filled"], { encoding: "utf8" });
@@ -209,9 +209,9 @@ test("html embeds Geist offline when font is passed (no Google Fonts CDN)", () =
   assert.equal(html.includes("fonts.gstatic.com"), false);
 });
 
-test("html keeps Google Fonts CDN when font is omitted (compat)", () => {
-  const light = loadTheme("light"), dark = loadTheme("dark");
-  const m = load("examples/bowerbird.bower.json");
+test("html links packaged Geist when font is omitted", () => {
+  const m = load();
   const html = renderHtml(m, layout(m), { light, dark, basename: "bowerbird" });
-  assert.ok(html.includes("fonts.googleapis.com"));
+  assert.match(html, /<link rel="stylesheet" href="fonts\.css">/);
+  assert.doesNotMatch(html, /fonts.googleapis.com|fonts.gstatic.com|data:font/);
 });
