@@ -1,0 +1,219 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1601 1113" width="1601" height="1113" role="img" aria-labelledby="bb-t bb-d">
+<title id="bb-t">Bowerbird architecture</title><desc id="bb-d">One JSON source renders to interactive HTML, theme-aware SVG, and PNG/WebP rasters.</desc>
+<style>
+text{font-family:Geist,"Geist Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums}
+.bb-title{font-size:36px;font-weight:300;letter-spacing:-.015em}
+.bb-subtitle{font-size:14px;font-weight:400}
+.bb-kicker-top{font-size:10.5px;font-weight:500;letter-spacing:2.6px}
+.bb-meta{font-size:11px;font-weight:400;letter-spacing:.03em}
+.bb-meter-big{font-size:42px;font-weight:300;letter-spacing:-.02em}
+.bb-meter-unit{font-size:17px;font-weight:300}
+.bb-meter-track{stroke-width:1;fill:none}
+.bb-meter-solid,.bb-meter-part{stroke-width:3;fill:none}
+.bb-meter-part{stroke-dasharray:2 3}
+.bb-rule{stroke-width:1;fill:none}
+.bb-zone{stroke-width:1}
+.bb-zone-kicker{font-size:10.5px;font-weight:500;letter-spacing:2.6px}
+.bb-zone-title{font-size:21px;font-weight:400;letter-spacing:-.005em}
+.bb-zone-sub{font-size:11.5px}
+.bb-node-box{stroke-width:1}
+.bb-node.status-planned .bb-node-box{stroke-dasharray:4 4}
+.bb-kicker{font-size:10.5px;font-weight:500;letter-spacing:2.4px}
+.bb-node-title{font-size:17px;font-weight:500;letter-spacing:-.005em}
+.bb-copy{font-size:13.5px;font-weight:400}
+.bb-hint{font-size:11.5px;font-weight:400;letter-spacing:.02em}
+.bb-status-text{font-size:9.5px;font-weight:600;letter-spacing:1.9px}
+.bb-dot{stroke-width:1.1;fill:none}
+.bb-edge{fill:none;stroke-width:1.25;stroke-linejoin:round;stroke-linecap:round}
+.bb-edge.control{stroke-dasharray:3 4}
+.bb-edge.failure{stroke-dasharray:.1 4.5;stroke-width:1.8}
+.bb-edge.is-planned{opacity:.4}
+.bb-label{font-size:11.5px;font-weight:500;letter-spacing:.02em;paint-order:stroke;stroke-width:6px;stroke-linejoin:round}
+.bb-legend-text{font-size:12px;font-weight:400}
+.bb-finding-text{font-size:9px;font-weight:600;letter-spacing:1.6px}
+.iso-face{stroke-width:.8;stroke-linejoin:round}
+.bb-node.status-planned .iso-face{fill:none;stroke-dasharray:4 4;stroke-width:1}
+.iso-hatch line{stroke-width:.8;opacity:.45}
+.iso-label-knockout{paint-order:stroke;stroke-width:6px;stroke-linejoin:round}
+.bb-canvas{fill:#fbf9f6}
+.bb-title,.bb-zone-title,.bb-node-title,.bb-meter-big,.bb-meter-unit{fill:#2f2a27}
+.bb-subtitle,.bb-copy,.bb-hint,.bb-legend-text,.bb-meta,.bb-kicker,.bb-zone-kicker,.bb-kicker-top,.bb-zone-sub{fill:#716961}
+.bb-rule,.bb-meter-track{stroke:#dcdad7}
+.bb-meter-solid{stroke:#2f2a27}
+.bb-meter-part{stroke:#716961}
+.bb-zone{fill:#f5f3f0;stroke:#dcdad7}
+.bb-node-box{fill:#fffdfa;stroke:#dcdad7}
+.bb-node.status-planned .bb-node-box{fill:none;stroke:#c2bfbc}
+.bb-node.status-planned .bb-node-title{fill:#716961}
+.bb-status-text{fill:#716961}
+.bb-status.is-implemented .bb-status-text{fill:#716961}
+.bb-dot{stroke:#716961}
+.bb-dot-fill{fill:#716961}
+.bb-status.is-implemented .bb-dot{stroke:#2f2a27}
+.bb-status.is-implemented .bb-dot-fill{fill:#2f2a27}
+.bb-edge.data{stroke:#888079}
+.bb-edge.control{stroke:#747c86}
+.bb-edge.failure{stroke:#9b4a36}
+.bb-arrow.data{fill:#888079}
+.bb-arrow.control{fill:#747c86}
+.bb-arrow.failure{fill:#9b4a36}
+.bb-label,.iso-label-knockout{stroke:#fbf9f6}
+.bb-label.data{fill:#716961}
+.bb-label.control{fill:#4c535c}
+.bb-label.failure{fill:#9b4a36}
+.bb-flow{stroke:#2f2a27;stroke-opacity:.55}
+.bb-finding-text,.bb-finding-inline{fill:#9b4a36}
+.bb-node.has-finding .bb-node-box{stroke:#9b4a36}
+.bb-pseudo-fill{fill:#2f2a27}
+.bb-pseudo-ring{fill:#fbf9f6;stroke:#2f2a27;stroke-width:1.3}
+.bb-pseudo-choice{fill:#fffdfa}
+.bb-node.is-selected .bb-node-box,.bb-node[tabindex]:focus .bb-node-box{stroke:#2f2a27}
+.cat-sage .bb-mark,.bb-mark.cat-sage{fill:#427f61}
+.cat-slate .bb-mark,.bb-mark.cat-slate{fill:#4a5c73}
+.cat-peach .bb-mark,.bb-mark.cat-peach{fill:#a76644}
+.cat-mustard .bb-mark,.bb-mark.cat-mustard{fill:#7d6a33}
+.cat-mauve .bb-mark,.bb-mark.cat-mauve{fill:#7b4e6d}</style>
+<defs><marker id="bb-arrow-data" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="bb-arrow data" d="M 0 1 L 10 5 L 0 9 z"/></marker><marker id="bb-arrow-control" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="bb-arrow control" d="M 0 1 L 10 5 L 0 9 z"/></marker><marker id="bb-arrow-failure" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="bb-arrow failure" d="M 0 1 L 10 5 L 0 9 z"/></marker></defs>
+<rect class="bb-canvas" x="0" y="0" width="1601" height="1113"/>
+<path class="bb-rule" d="M 40 48 H 62"/>
+<text class="bb-kicker-top" x="74" y="52">PI-BOWERBIRD · SYSTEM MAP</text>
+<text class="bb-title" x="40" y="100">Bowerbird architecture</text>
+<text class="bb-subtitle" x="40" y="130">One JSON source renders to interactive HTML, theme-aware SVG, and PNG/WebP rasters.</text>
+<g class="bb-meter" aria-label="78% built"><text class="bb-kicker-top" x="1561" y="52" text-anchor="end">COMPLETION</text><text x="1561" y="96" text-anchor="end"><tspan class="bb-meter-big">78</tspan><tspan class="bb-meter-unit" dx="3">%</tspan></text><path class="bb-meter-track" d="M 1341 110 H 1561"/><path class="bb-meter-solid" d="M 1341 110 H 1512.1"/><path class="bb-meter-part" d="M 1512.1 110 H 1536.6"/><text class="bb-meta" x="1561" y="132" text-anchor="end">7 built · 1 partial · 1 planned</text></g>
+<g class="bb-zone-group cat-sage">
+<rect class="bb-zone cat-sage" x="105.8" y="180.5" width="679.6" height="260" rx="6"/>
+<text class="bb-zone-kicker" x="127.8" y="208.5">01 / INPUT</text>
+<circle class="bb-mark" cx="132.8" cy="226" r="5"/>
+<text class="bb-zone-title" x="145.8" y="232.5">Author</text>
+</g>
+<g class="bb-zone-group cat-slate">
+<rect class="bb-zone cat-slate" x="105.8" y="477.5" width="1067.1" height="260" rx="6"/>
+<text class="bb-zone-kicker" x="127.8" y="505.5">02 / LAYOUT</text>
+<circle class="bb-mark" cx="132.8" cy="523" r="5"/>
+<text class="bb-zone-title" x="145.8" y="529.5">Engine</text>
+</g>
+<g class="bb-zone-group cat-peach">
+<rect class="bb-zone cat-peach" x="105.8" y="774.5" width="1454.7" height="260" rx="6"/>
+<text class="bb-zone-kicker" x="127.8" y="802.5">03 / OUTPUT</text>
+<circle class="bb-mark" cx="132.8" cy="820" r="5"/>
+<text class="bb-zone-title" x="145.8" y="826.5">Render</text>
+</g>
+<g class="bb-edges">
+<path class="bb-edge data map-item" d="M 379.8 344.5 L 489.3 344.5 Q 495.3 344.5 495.3 338.5 L 495.3 327.1 Q 495.3 321.1 501.3 321.1 L 511.3 321.1" marker-end="url(#bb-arrow-data)" data-traces="render" data-from="agent" data-to="source"/>
+<path class="bb-edge data map-item" d="M 511.3 367.9 L 401.8 367.9 Q 395.8 367.9 395.8 373.9 L 395.8 604.3 Q 395.8 610.3 389.8 610.3 L 379.8 610.3" marker-end="url(#bb-arrow-data)" data-traces="render sync" data-from="source" data-to="model"/>
+<path class="bb-edge data map-item" d="M 379.8 641.5 L 489.3 641.5 Q 495.3 641.5 495.3 635.5 L 495.3 624.1 Q 495.3 618.1 501.3 618.1 L 511.3 618.1" marker-end="url(#bb-arrow-data)" data-traces="render" data-from="model" data-to="layout"/>
+<path class="bb-edge control map-item" d="M 379.8 672.7 L 491.3 672.7 Q 497.3 672.7 497.3 678.7 L 497.3 727.5 Q 497.3 733.5 503.3 733.5 L 876.9 733.5 Q 882.9 733.5 882.9 727.5 L 882.9 670.9 Q 882.9 664.9 888.9 664.9 L 898.9 664.9" marker-end="url(#bb-arrow-control)" data-traces="sync" data-from="model" data-to="status"/>
+<path class="bb-edge control map-item" d="M 898.9 618.1 L 789.3 618.1 Q 783.3 618.1 783.3 612.1 L 783.3 350.5 Q 783.3 344.5 777.3 344.5 L 767.3 344.5" marker-end="url(#bb-arrow-control)" data-traces="sync" data-from="status" data-to="source"/>
+<path class="bb-edge data map-item" d="M 511.3 664.9 L 401.8 664.9 Q 395.8 664.9 395.8 670.9 L 395.8 932.5 Q 395.8 938.5 389.8 938.5 L 379.8 938.5" marker-end="url(#bb-arrow-data)" data-traces="render" data-from="layout" data-to="html"/>
+<path class="bb-edge data map-item" d="M 639.3 719.5 L 639.3 860.5" marker-end="url(#bb-arrow-data)" data-traces="render" data-from="layout" data-to="svg"/>
+<path class="bb-edge data map-item" d="M 767.3 938.5 L 898.9 938.5" marker-end="url(#bb-arrow-data)" data-traces="render" data-from="svg" data-to="raster"/>
+<path class="bb-edge failure is-planned map-item" d="M 1154.9 938.5 L 1286.5 938.5" marker-end="url(#bb-arrow-failure)" data-from="raster" data-to="pages"/>
+<g class="bb-edge-label map-item" data-traces="render"><text class="bb-label data" x="437.6" y="348.1" text-anchor="middle">writes</text></g>
+<g class="bb-edge-label map-item" data-traces="render sync"><text class="bb-label data" x="395.8" y="492.7" text-anchor="middle">parse</text></g>
+<g class="bb-edge-label map-item" data-traces="sync"><text class="bb-label control" x="690.1" y="737.1" text-anchor="middle">on commit</text></g>
+<g class="bb-edge-label map-item" data-traces="sync"><text class="bb-label control" x="783.3" y="484.9" text-anchor="middle">status</text></g>
+<g class="bb-edge-label map-item" data-traces="render"><text class="bb-label data" x="639.3" y="793.6" text-anchor="middle">routes</text></g>
+<g class="bb-edge-label map-item" data-traces="render"><text class="bb-label data" x="833.1" y="942.1" text-anchor="middle">static frame</text></g>
+<g class="bb-edge-label map-item"><text class="bb-label failure" x="1220.7" y="942.1" text-anchor="middle">not yet</text></g>
+</g>
+<a href="https://github.com/evoclock/pi-bowerbird/blob/main/skills/bowerbird/SKILL.md" target="_top">
+<g class="bb-node map-item cat-sage status-implemented" data-id="agent" data-traces="render">
+<rect class="bb-node-box" x="123.8" y="266.5" width="256" height="156" rx="7"/>
+<circle class="bb-mark" cx="149.8" cy="292.5" r="4"/>
+<text class="bb-kicker" x="160.8" y="296.5">PI SKILL</text>
+<g class="bb-status is-implemented" aria-label="status: implemented"><circle class="bb-dot bb-dot-fill" cx="308.9" cy="402.1" r="3.4"/><text class="bb-status-text" x="357.8" y="405.5" text-anchor="end">BUILT</text></g>
+<text class="bb-node-title" x="145.8" y="324.5">Agent authoring</text>
+<text class="bb-copy" x="145.8" y="349.5">SKILL.md teaches the IR</text>
+<text class="bb-copy" x="145.8" y="369.5">grid placement, no pixels</text>
+</g>
+</a>
+<a href="https://github.com/evoclock/pi-bowerbird/blob/main/examples/bowerbird.bower.json" target="_top">
+<g class="bb-node map-item cat-sage status-implemented" data-id="source" data-traces="render sync">
+<rect class="bb-node-box" x="511.3" y="266.5" width="256" height="156" rx="7"/>
+<circle class="bb-mark" cx="537.3" cy="292.5" r="4"/>
+<text class="bb-kicker" x="548.3" y="296.5">JSON</text>
+<g class="bb-status is-implemented" aria-label="status: implemented"><circle class="bb-dot bb-dot-fill" cx="696.4" cy="402.1" r="3.4"/><text class="bb-status-text" x="745.3" y="405.5" text-anchor="end">BUILT</text></g>
+<text class="bb-node-title" x="533.3" y="324.5">Diagram source</text>
+<text class="bb-copy" x="533.3" y="349.5">*.bower.json</text>
+<text class="bb-copy" x="533.3" y="369.5">single source of truth</text>
+</g>
+</a>
+<a href="https://github.com/evoclock/pi-bowerbird/blob/main/lib/model.mjs" target="_top">
+<g class="bb-node map-item cat-slate status-implemented" data-id="model" data-traces="render sync">
+<rect class="bb-node-box" x="123.8" y="563.5" width="256" height="156" rx="7"/>
+<circle class="bb-mark" cx="149.8" cy="589.5" r="4"/>
+<text class="bb-kicker" x="160.8" y="593.5">MODULE</text>
+<g class="bb-status is-implemented" aria-label="status: implemented"><circle class="bb-dot bb-dot-fill" cx="308.9" cy="699.1" r="3.4"/><text class="bb-status-text" x="357.8" y="702.5" text-anchor="end">BUILT</text></g>
+<text class="bb-node-title" x="145.8" y="621.5">Model + validate</text>
+<text class="bb-copy" x="145.8" y="646.5">schema, ids, grid cells</text>
+<text class="bb-copy" x="145.8" y="666.5">stable problem codes</text>
+</g>
+</a>
+<a href="https://github.com/evoclock/pi-bowerbird/blob/main/lib/layout.mjs" target="_top">
+<g class="bb-node map-item cat-slate status-implemented" data-id="layout" data-traces="render">
+<rect class="bb-node-box" x="511.3" y="563.5" width="256" height="156" rx="7"/>
+<circle class="bb-mark" cx="537.3" cy="589.5" r="4"/>
+<text class="bb-kicker" x="548.3" y="593.5">MODULE</text>
+<g class="bb-status is-implemented" aria-label="status: implemented"><circle class="bb-dot bb-dot-fill" cx="696.4" cy="699.1" r="3.4"/><text class="bb-status-text" x="745.3" y="702.5" text-anchor="end">BUILT</text></g>
+<text class="bb-node-title" x="533.3" y="621.5">Route + place</text>
+<text class="bb-copy" x="533.3" y="646.5">A* orthogonal routes</text>
+<text class="bb-copy" x="533.3" y="666.5">label clearance</text>
+</g>
+</a>
+<a href="https://github.com/evoclock/pi-bowerbird/blob/main/lib/status.mjs" target="_top">
+<g class="bb-node map-item cat-mauve status-partial" data-id="status" data-traces="sync">
+<rect class="bb-node-box" x="898.9" y="563.5" width="256" height="156" rx="7"/>
+<circle class="bb-mark" cx="924.9" cy="589.5" r="4"/>
+<text class="bb-kicker" x="935.9" y="593.5">MODULE</text>
+<g class="bb-status is-partial" aria-label="status: partial"><circle class="bb-dot" cx="1067.3" cy="699.1" r="3.4"/><path class="bb-dot-fill" d="M 1067.3 695.7 A 3.4 3.4 0 0 0 1067.3 702.5 Z"/><text class="bb-status-text" x="1132.9" y="702.5" text-anchor="end">PARTIAL</text></g>
+<text class="bb-node-title" x="920.9" y="621.5">Status sync</text>
+<text class="bb-copy" x="920.9" y="646.5">git evidence -&gt; status</text>
+<text class="bb-copy" x="920.9" y="666.5">pre-commit hook</text>
+</g>
+</a>
+<a href="https://github.com/evoclock/pi-bowerbird/blob/main/lib/render-html.mjs" target="_top">
+<g class="bb-node map-item cat-peach status-implemented" data-id="html" data-traces="render">
+<rect class="bb-node-box" x="123.8" y="860.5" width="256" height="156" rx="7"/>
+<circle class="bb-mark" cx="149.8" cy="886.5" r="4"/>
+<text class="bb-kicker" x="160.8" y="890.5">RENDERER</text>
+<g class="bb-status is-implemented" aria-label="status: implemented"><circle class="bb-dot bb-dot-fill" cx="308.9" cy="996.1" r="3.4"/><text class="bb-status-text" x="357.8" y="999.5" text-anchor="end">BUILT</text></g>
+<text class="bb-node-title" x="145.8" y="918.5">Interactive HTML</text>
+<text class="bb-copy" x="145.8" y="943.5">drawer, traces, motion</text>
+<text class="bb-copy" x="145.8" y="963.5">light/dark toggle</text>
+</g>
+</a>
+<a href="https://github.com/evoclock/pi-bowerbird/blob/main/lib/render-svg.mjs" target="_top">
+<g class="bb-node map-item cat-peach status-implemented" data-id="svg" data-traces="render">
+<rect class="bb-node-box" x="511.3" y="860.5" width="256" height="156" rx="7"/>
+<circle class="bb-mark" cx="537.3" cy="886.5" r="4"/>
+<text class="bb-kicker" x="548.3" y="890.5">RENDERER</text>
+<g class="bb-status is-implemented" aria-label="status: implemented"><circle class="bb-dot bb-dot-fill" cx="696.4" cy="996.1" r="3.4"/><text class="bb-status-text" x="745.3" y="999.5" text-anchor="end">BUILT</text></g>
+<text class="bb-node-title" x="533.3" y="918.5">Flat + iso SVG</text>
+<text class="bb-copy" x="533.3" y="943.5">no var(), no JS</text>
+<text class="bb-copy" x="533.3" y="963.5">README &lt;picture&gt;</text>
+</g>
+</a>
+<a href="https://github.com/evoclock/pi-bowerbird/blob/main/lib/export.mjs" target="_top">
+<g class="bb-node map-item cat-mustard status-implemented" data-id="raster" data-traces="render">
+<rect class="bb-node-box" x="898.9" y="860.5" width="256" height="156" rx="7"/>
+<circle class="bb-mark" cx="924.9" cy="886.5" r="4"/>
+<text class="bb-kicker" x="935.9" y="890.5">EXPORT</text>
+<g class="bb-status is-implemented" aria-label="status: implemented"><circle class="bb-dot bb-dot-fill" cx="1084" cy="996.1" r="3.4"/><text class="bb-status-text" x="1132.9" y="999.5" text-anchor="end">BUILT</text></g>
+<text class="bb-node-title" x="920.9" y="918.5">PNG + WebP</text>
+<text class="bb-copy" x="920.9" y="943.5">rsvg-convert + cwebp</text>
+<text class="bb-copy" x="920.9" y="963.5">resvg/sharp fallback</text>
+</g>
+</a>
+<a href="https://github.com/evoclock/pi-bowerbird/blob/main/.github/workflows/bowerbird.yml" target="_top">
+<g class="bb-node map-item cat-mustard status-planned" data-id="pages">
+<rect class="bb-node-box" x="1286.5" y="860.5" width="256" height="156" rx="7"/>
+<circle class="bb-mark" cx="1312.5" cy="886.5" r="4"/>
+<text class="bb-kicker" x="1323.5" y="890.5">WORKFLOW</text>
+<g class="bb-status is-planned" aria-label="status: planned"><circle class="bb-dot" cx="1454.8" cy="996.1" r="3.4"/><text class="bb-status-text" x="1520.5" y="999.5" text-anchor="end">PLANNED</text></g>
+<text class="bb-node-title" x="1308.5" y="918.5">Pages publish</text>
+<text class="bb-copy" x="1308.5" y="943.5">CI renders on push</text>
+<text class="bb-copy" x="1308.5" y="963.5">gallery site</text>
+</g>
+</a>
+<g class="bb-legend" aria-label="Legend"><path class="bb-rule" d="M 40 1061 H 1561"/><circle class="bb-mark cat-sage" cx="44" cy="1079" r="4"/><text class="bb-legend-text" x="56" y="1083">Authoring</text><circle class="bb-mark cat-slate" cx="134.925" cy="1079" r="4"/><text class="bb-legend-text" x="146.925" y="1083">Layout</text><circle class="bb-mark cat-peach" cx="206.875" cy="1079" r="4"/><text class="bb-legend-text" x="218.875" y="1083">Rendering</text><circle class="bb-mark cat-mustard" cx="297.8" cy="1079" r="4"/><text class="bb-legend-text" x="309.8" y="1083">Export</text><circle class="bb-mark cat-mauve" cx="369.75" cy="1079" r="4"/><text class="bb-legend-text" x="381.75" y="1083">Status</text><path class="bb-edge data" d="M 437.7 1079 L 459.7 1079"/><text class="bb-legend-text" x="467.7" y="1083">Data flow</text><path class="bb-edge control" d="M 542.625 1079 L 564.625 1079"/><text class="bb-legend-text" x="572.625" y="1083">Control flow</text><path class="bb-edge failure" d="M 666.525 1079 L 688.525 1079"/><text class="bb-legend-text" x="696.525" y="1083">Failure flow</text><g class="bb-status is-implemented"><circle class="bb-dot bb-dot-fill" cx="794.4" cy="1079" r="3.4"/></g><text class="bb-legend-text" x="806.425" y="1083">Built</text><g class="bb-status is-partial"><circle class="bb-dot" cx="860.1" cy="1079" r="3.4"/><path class="bb-dot-fill" d="M 860.1 1075.6 A 3.4 3.4 0 0 0 860.1 1082.4 Z"/></g><text class="bb-legend-text" x="872.05" y="1083">Partial</text><g class="bb-status is-planned"><circle class="bb-dot" cx="938.3" cy="1079" r="3.4"/></g><text class="bb-legend-text" x="950.3249999999999" y="1083">Planned</text></g>
+</svg>

@@ -1,7 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, writeFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
+import { tmpdir } from "node:os";
 import { execFileSync } from "node:child_process";
 import { planDiagram } from "../lib/plan.mjs";
 import { updatePlan } from "../lib/plan-update.mjs";
@@ -63,8 +64,9 @@ test("new task cannot take a hand-authored ID", () => {
 });
 
 // Why: repeated CLI updates must never rewrite a cached file merely to reformat it.
-test("CLI update leaves a custom-formatted file byte-identical", () => {
-  const dir = mkdtempSync(join(process.cwd(), ".plan-update-test-"));
+test("CLI update leaves a custom-formatted file byte-identical", (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "bowerbird-plan-update-test-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
   const tasks = join(dir, "tasks.md");
   const output = join(dir, "diagram.bower.json");
   writeFileSync(tasks, source);

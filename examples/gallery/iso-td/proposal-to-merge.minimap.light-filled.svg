@@ -1,0 +1,217 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1576 1152" width="1576" height="1152" role="img" aria-labelledby="bb-t">
+<title id="bb-t">Proposal to merge</title>
+<style>
+text{font-family:Geist,"Geist Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums}
+.bb-title{font-size:36px;font-weight:300;letter-spacing:-.015em}
+.bb-subtitle{font-size:14px;font-weight:400}
+.bb-kicker-top{font-size:10.5px;font-weight:500;letter-spacing:2.6px}
+.bb-meta{font-size:11px;font-weight:400;letter-spacing:.03em}
+.bb-meter-big{font-size:42px;font-weight:300;letter-spacing:-.02em}
+.bb-meter-unit{font-size:17px;font-weight:300}
+.bb-meter-track{stroke-width:1;fill:none}
+.bb-meter-solid,.bb-meter-part{stroke-width:3;fill:none}
+.bb-meter-part{stroke-dasharray:2 3}
+.bb-rule{stroke-width:1;fill:none}
+.bb-zone{stroke-width:1}
+.bb-zone-kicker{font-size:10.5px;font-weight:500;letter-spacing:2.6px}
+.bb-zone-title{font-size:21px;font-weight:400;letter-spacing:-.005em}
+.bb-zone-sub{font-size:11.5px}
+.bb-node-box{stroke-width:1}
+.bb-node.status-planned .bb-node-box{stroke-dasharray:4 4}
+.bb-kicker{font-size:10.5px;font-weight:500;letter-spacing:2.4px}
+.bb-node-title{font-size:17px;font-weight:500;letter-spacing:-.005em}
+.bb-copy{font-size:13.5px;font-weight:400}
+.bb-hint{font-size:11.5px;font-weight:400;letter-spacing:.02em}
+.bb-status-text{font-size:9.5px;font-weight:600;letter-spacing:1.9px}
+.bb-dot{stroke-width:1.1;fill:none}
+.bb-edge{fill:none;stroke-width:1.25;stroke-linejoin:round;stroke-linecap:round}
+.bb-edge.control{stroke-dasharray:3 4}
+.bb-edge.failure{stroke-dasharray:.1 4.5;stroke-width:1.8}
+.bb-edge.is-planned{opacity:.4}
+.bb-label{font-size:11.5px;font-weight:500;letter-spacing:.02em;paint-order:stroke;stroke-width:6px;stroke-linejoin:round}
+.bb-legend-text{font-size:12px;font-weight:400}
+.bb-finding-text{font-size:9px;font-weight:600;letter-spacing:1.6px}
+.iso-face{stroke-width:.8;stroke-linejoin:round}
+.bb-node.status-planned .iso-face{fill:none;stroke-dasharray:4 4;stroke-width:1}
+.iso-hatch line{stroke-width:.8;opacity:.45}
+.iso-label-knockout{paint-order:stroke;stroke-width:6px;stroke-linejoin:round}
+.bb-canvas{fill:#fbf9f6}
+.bb-title,.bb-zone-title,.bb-node-title,.bb-meter-big,.bb-meter-unit{fill:#2f2a27}
+.bb-subtitle,.bb-copy,.bb-hint,.bb-legend-text,.bb-meta,.bb-kicker,.bb-zone-kicker,.bb-kicker-top,.bb-zone-sub{fill:#716961}
+.bb-rule,.bb-meter-track{stroke:#dcdad7}
+.bb-meter-solid{stroke:#2f2a27}
+.bb-meter-part{stroke:#716961}
+.bb-zone{fill:#f5f3f0;stroke:#dcdad7}
+.bb-node-box{fill:#fffdfa;stroke:#dcdad7}
+.bb-node.status-planned .bb-node-box{fill:none;stroke:#c2bfbc}
+.bb-node.status-planned .bb-node-title{fill:#716961}
+.bb-status-text{fill:#716961}
+.bb-status.is-implemented .bb-status-text{fill:#716961}
+.bb-dot{stroke:#716961}
+.bb-dot-fill{fill:#716961}
+.bb-status.is-implemented .bb-dot{stroke:#2f2a27}
+.bb-status.is-implemented .bb-dot-fill{fill:#2f2a27}
+.bb-edge.data{stroke:#888079}
+.bb-edge.control{stroke:#747c86}
+.bb-edge.failure{stroke:#9b4a36}
+.bb-arrow.data{fill:#888079}
+.bb-arrow.control{fill:#747c86}
+.bb-arrow.failure{fill:#9b4a36}
+.bb-label,.iso-label-knockout{stroke:#fbf9f6}
+.bb-label.data{fill:#716961}
+.bb-label.control{fill:#4c535c}
+.bb-label.failure{fill:#9b4a36}
+.bb-flow{stroke:#2f2a27;stroke-opacity:.55}
+.bb-finding-text,.bb-finding-inline{fill:#9b4a36}
+.bb-node.has-finding .bb-node-box{stroke:#9b4a36}
+.bb-pseudo-fill{fill:#2f2a27}
+.bb-pseudo-ring{fill:#fbf9f6;stroke:#2f2a27;stroke-width:1.3}
+.bb-pseudo-choice{fill:#fffdfa}
+.bb-node.is-selected .bb-node-box,.bb-node[tabindex]:focus .bb-node-box{stroke:#2f2a27}
+.cat-sage .bb-mark,.bb-mark.cat-sage{fill:#427f61}
+.cat-sage .bb-kicker,.cat-sage .bb-zone-kicker{fill:#477d61}
+.cat-sage .bb-node-box{fill:#eaefe9;stroke:#b7cdc0}
+.cat-sage.status-planned .bb-node-box{fill:none;stroke:#9fbcac}
+.bb-zone.cat-sage{fill:#f0f2ed;stroke:#c0d2c6}
+.cat-sage .iso-roof{fill:#afd5c2;stroke:#54a17b}
+.cat-sage .iso-left{fill:#8dc3a9;stroke:#54a17b}
+.cat-sage .iso-right{fill:#6fb492;stroke:#54a17b}
+.cat-sage.status-planned .iso-face{stroke:#3d8461}
+.cat-rust .bb-mark,.bb-mark.cat-rust{fill:#995d3f}
+.cat-rust .bb-kicker,.cat-rust .bb-zone-kicker{fill:#955e42}
+.cat-rust .bb-node-box{fill:#f4ebe5;stroke:#d8c0b3}
+.cat-rust.status-planned .bb-node-box{fill:none;stroke:#caab9b}
+.bb-zone.cat-rust{fill:#f5f0eb;stroke:#dcc7bb}
+.cat-rust .iso-roof{fill:#d6bbae;stroke:#a36d52}
+.cat-rust .iso-left{fill:#c59f8c;stroke:#a36d52}
+.cat-rust .iso-right{fill:#b6866d;stroke:#a36d52}
+.cat-rust.status-planned .iso-face{stroke:#b9531f}
+.cat-peach .bb-mark,.bb-mark.cat-peach{fill:#a76644}
+.cat-peach .bb-kicker,.cat-peach .bb-zone-kicker{fill:#a26647}
+.cat-peach .bb-node-box{fill:#f5ece6;stroke:#dec4b5}
+.cat-peach.status-planned .bb-node-box{fill:none;stroke:#d1b09d}
+.bb-zone.cat-peach{fill:#f6f0eb;stroke:#e0cabd}
+.cat-peach .iso-roof{fill:#d6bcae;stroke:#a36e52}
+.cat-peach .iso-left{fill:#c59f8c;stroke:#a36e52}
+.cat-peach .iso-right{fill:#b6866d;stroke:#a36e52}
+.cat-peach.status-planned .iso-face{stroke:#b4643a}
+.cat-mustard .bb-mark,.bb-mark.cat-mustard{fill:#7d6a33}
+.cat-mustard .bb-kicker,.cat-mustard .bb-zone-kicker{fill:#7c6a38}
+.cat-mustard .bb-node-box{fill:#f1ede4;stroke:#cec5ae}
+.cat-mustard.status-planned .bb-node-box{fill:none;stroke:#bcb295}
+.bb-zone.cat-mustard{fill:#f3f0ea;stroke:#d3cbb8}
+.cat-mustard .iso-roof{fill:#d6cbae;stroke:#a38e52}
+.cat-mustard .iso-left{fill:#c5b68c;stroke:#a38e52}
+.cat-mustard .iso-right{fill:#b6a36d;stroke:#a38e52}
+.cat-mustard.status-planned .iso-face{stroke:#8a7026}
+.iso-shadow{fill:#3b2f26;fill-opacity:0.08}
+.iso-hatch line{stroke:#fbf9f6}
+.iso-tag-bg,.iso-label-bg{fill:#fbf9f6;fill-opacity:.9}
+.bb-label.plain{stroke:none}
+.bb-node:not([class*=cat-]) .iso-face{fill:#fffdfa;stroke:#dcdad7}</style>
+<defs><marker id="bb-arrow-data" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="bb-arrow data" d="M 0 1 L 10 5 L 0 9 z"/></marker><marker id="bb-arrow-control" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="bb-arrow control" d="M 0 1 L 10 5 L 0 9 z"/></marker><marker id="bb-arrow-failure" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="bb-arrow failure" d="M 0 1 L 10 5 L 0 9 z"/></marker></defs>
+<rect class="bb-canvas" x="0" y="0" width="1576" height="1152"/>
+<path class="bb-rule" d="M 48 48 H 70"/>
+<text class="bb-kicker-top" x="82" y="52">EXAMPLE · STATECHART</text>
+<text class="bb-title" x="48" y="100">Proposal to merge</text>
+<text class="bb-subtitle" x="48" y="130">How a board card moves from proposal to a merged change. Two faults are seeded; run `bowerbird check` to see them.</text>
+<polygon class="iso-shadow" points="1118.7,351.3 1309.2,461.3 1204.5,521.8 1013.9,411.8"/>
+<polygon class="iso-shadow" points="849.4,506.8 1039.9,616.8 935.1,677.3 744.6,567.3"/>
+<polygon class="iso-shadow" points="580,662.3 770.6,772.3 665.8,832.8 475.3,722.8"/>
+<polygon class="iso-shadow" points="1203.2,711.1 1393.8,821.1 1289,881.6 1098.5,771.6"/>
+<polygon class="iso-shadow" points="310.7,817.8 501.2,927.8 396.5,988.3 205.9,878.3"/>
+<polygon class="iso-shadow" points="933.9,866.6 1124.4,976.6 1019.6,1037.1 829.1,927.1"/>
+<g class="bb-node bb-pseudo map-item" data-id="start" data-traces="happy rework"><ellipse class="bb-pseudo-fill" cx="1418.9" cy="236" rx="11.9" ry="6.9"/></g>
+<g class="bb-node map-item cat-sage" data-id="proposed" data-traces="happy rework">
+<polygon class="iso-face iso-left" points="1001.9,366.8 1192.5,476.7 1192.5,514.8 1001.9,404.8"/>
+<polygon class="iso-face iso-right" points="1297.2,416.3 1192.5,476.7 1192.5,514.8 1297.2,454.3"/>
+<polygon class="iso-face iso-roof" points="1106.7,306.3 1297.2,416.3 1192.5,476.7 1001.9,366.8"/>
+</g>
+<g class="bb-node bb-pseudo map-item" data-id="dropped"><ellipse class="bb-pseudo-ring" cx="1503.4" cy="595.8" rx="15.9" ry="9.2"/><ellipse class="bb-pseudo-fill" cx="1503.4" cy="595.8" rx="8.8" ry="5.1"/></g>
+<g class="bb-node map-item cat-sage" data-id="ready" data-traces="happy rework">
+<polygon class="iso-face iso-left" points="732.6,522.3 923.1,632.3 923.1,670.3 732.6,560.3"/>
+<polygon class="iso-face iso-right" points="1027.9,571.8 923.1,632.3 923.1,670.3 1027.9,609.8"/>
+<polygon class="iso-face iso-roof" points="837.4,461.8 1027.9,571.8 923.1,632.3 732.6,522.3"/>
+</g>
+<g class="bb-node map-item cat-rust" data-id="dispatched" data-traces="happy rework">
+<polygon class="iso-face iso-left" points="463.3,677.8 653.8,787.8 653.8,825.8 463.3,715.8"/>
+<polygon class="iso-face iso-right" points="758.6,727.3 653.8,787.8 653.8,825.8 758.6,765.3"/>
+<polygon class="iso-face iso-roof" points="568,617.3 758.6,727.3 653.8,787.8 463.3,677.8"/>
+</g>
+<g class="bb-node map-item cat-mustard" data-id="blocked">
+<polygon class="iso-face iso-left" points="1086.5,726.6 1277,836.6 1277,874.6 1086.5,764.6"/>
+<polygon class="iso-face iso-right" points="1381.8,776.1 1277,836.6 1277,874.6 1381.8,814.1"/>
+<polygon class="iso-face iso-roof" points="1191.2,666.1 1381.8,776.1 1277,836.6 1086.5,726.6"/>
+</g>
+<g class="bb-node map-item cat-peach" data-id="review" data-traces="happy rework">
+<polygon class="iso-face iso-left" points="193.9,833.3 384.5,943.3 384.5,981.3 193.9,871.3"/>
+<polygon class="iso-face iso-right" points="489.2,882.8 384.5,943.3 384.5,981.3 489.2,920.8"/>
+<polygon class="iso-face iso-roof" points="298.7,772.8 489.2,882.8 384.5,943.3 193.9,833.3"/>
+</g>
+<g class="bb-node map-item cat-rust" data-id="lease">
+<polygon class="iso-face iso-left" points="817.1,882.1 1007.6,992.1 1007.6,1030.1 817.1,920.1"/>
+<polygon class="iso-face iso-right" points="1112.4,931.6 1007.6,992.1 1007.6,1030.1 1112.4,969.6"/>
+<polygon class="iso-face iso-roof" points="921.9,821.6 1112.4,931.6 1007.6,992.1 817.1,882.1"/>
+</g>
+<g class="bb-node bb-pseudo map-item" data-id="merged" data-traces="happy"><ellipse class="bb-pseudo-ring" cx="72.2" cy="1013.5" rx="15.9" ry="9.2"/><ellipse class="bb-pseudo-fill" cx="72.2" cy="1013.5" rx="8.8" ry="5.1"/></g>
+<g class="bb-edges">
+<path class="bb-edge data map-item" d="M 1406.8 243 L 1202 361.3" marker-end="url(#bb-arrow-data)" data-traces="happy rework"/>
+<path class="bb-edge data map-item" d="M 1097.2 421.8 L 932.6 516.8" marker-end="url(#bb-arrow-data)" data-traces="happy rework"/>
+<path class="bb-edge data map-item" d="M 799.3 560.8 L 652.9 645.3 Q 648.6 647.8 652.9 650.3 L 672.8 661.8 Q 677.2 664.3 672.8 666.8 L 663.3 672.3" marker-end="url(#bb-arrow-data)" data-traces="happy rework"/>
+<path class="bb-edge data map-item" d="M 959.8 611.1 L 1104.9 694.9 Q 1109.3 697.4 1104.9 699.9 L 860 841.3 Q 855.7 843.8 860 846.3 L 869.5 851.8" marker-end="url(#bb-arrow-data)"/>
+<path class="bb-edge data map-item" d="M 558.5 732.8 L 412.2 817.3 Q 407.8 819.8 403.5 817.3 L 383.6 805.8 Q 379.3 803.3 374.9 805.8 L 365.4 811.3" marker-end="url(#bb-arrow-data)" data-traces="happy rework"/>
+<path class="bb-edge data map-item" d="M 289.2 888.3 L 84.4 1006.5" marker-end="url(#bb-arrow-data)" data-traces="happy"/>
+<path class="bb-edge control map-item" d="M 422.6 844.3 L 570.6 758.8 Q 575 756.3 579.3 758.8 L 649.5 799.3 Q 653.8 801.8 658.1 799.3 L 917.1 649.8 Q 921.4 647.3 917.1 644.8 L 846.9 604.3 Q 842.6 601.8 846.9 599.3 L 856.4 593.8" marker-end="url(#bb-arrow-control)" data-traces="rework"/>
+<path class="bb-edge failure map-item" d="M 706.2 757.5 L 852.2 841.8 Q 856.5 844.3 860.9 841.8 L 1105.8 700.4 Q 1110.1 697.9 1114.5 700.4 L 1123.1 705.4" marker-end="url(#bb-arrow-failure)"/>
+<path class="bb-edge data map-item" d="M 1154.6 687.2 L 991.2 592.9" marker-end="url(#bb-arrow-data)"/>
+<path class="bb-edge failure map-item" d="M 1286.5 721.1 L 1491.3 602.8" marker-end="url(#bb-arrow-failure)"/>
+<g class="bb-edge-label map-item" data-traces="happy rework"><rect class="iso-label-bg" x="923.4" y="460.8" width="183.1" height="17" rx="3"/><text class="bb-label data plain" x="1014.9" y="472.9" text-anchor="middle">promote [owner approved]</text></g>
+<g class="bb-edge-label map-item" data-traces="happy rework"><rect class="iso-label-bg" x="639.5" y="595.8" width="168.9" height="17" rx="3"/><text class="bb-label data plain" x="723.9" y="607.9" text-anchor="middle">dispatch [worker free]</text></g>
+<g class="bb-edge-label map-item"><rect class="iso-label-bg" x="905.2" y="762.1" width="154.6" height="17" rx="3"/><text class="bb-label data plain" x="982.5" y="774.2" text-anchor="middle">dispatch [pool full]</text></g>
+<g class="bb-edge-label map-item" data-traces="happy rework"><rect class="iso-label-bg" x="330.5" y="803" width="126.1" height="17" rx="3"/><text class="bb-label data plain" x="393.5" y="815.1" text-anchor="middle">submit / open PR</text></g>
+<g class="bb-edge-label map-item" data-traces="happy"><rect class="iso-label-bg" x="88.1" y="938.9" width="197.4" height="17" rx="3"/><text class="bb-label data plain" x="186.8" y="951" text-anchor="middle">verdict [approved] / merge</text></g>
+<g class="bb-edge-label map-item" data-traces="rework"><rect class="iso-label-bg" x="721" y="716" width="133.2" height="17" rx="3"/><text class="bb-label control plain" x="787.6" y="728.1" text-anchor="middle">verdict [changes]</text></g>
+<g class="bb-edge-label map-item"><rect class="iso-label-bg" x="714.7" y="792.4" width="133.2" height="17" rx="3"/><text class="bb-label failure plain" x="781.4" y="804.5" text-anchor="middle">refuse [no grant]</text></g>
+<g class="bb-edge-label map-item"><rect class="iso-label-bg" x="999.2" y="631.6" width="147.5" height="17" rx="3"/><text class="bb-label data plain" x="1072.9" y="643.7" text-anchor="middle">retry [grant given]</text></g>
+<g class="bb-edge-label map-item"><rect class="iso-label-bg" x="1365.1" y="653.4" width="47.7" height="17" rx="3"/><text class="bb-label failure plain" x="1388.9" y="665.5" text-anchor="middle">retry</text></g>
+</g>
+<g class="iso-tag map-item cat-sage" data-for="proposed" data-traces="happy rework" pointer-events="none">
+<rect class="iso-tag-bg" x="1094.4" y="365.5" width="110.3" height="42" rx="3"/>
+<circle class="bb-mark" cx="1121.3" cy="378" r="3"/>
+<text class="bb-kicker" x="1149.6" y="381.5" text-anchor="middle">STATE</text>
+<text class="bb-node-title" x="1149.6" y="400.5" text-anchor="middle">Proposed</text>
+</g>
+<g class="iso-tag map-item" data-for="dropped" pointer-events="none"><text class="bb-copy iso-label-knockout" x="1503.4" y="620.8" text-anchor="middle">Dropped</text></g>
+<g class="iso-tag map-item cat-sage" data-for="ready" data-traces="happy rework" pointer-events="none">
+<rect class="iso-tag-bg" x="840.9" y="521" width="78.7" height="42" rx="3"/>
+<circle class="bb-mark" cx="852" cy="533.5" r="3"/>
+<text class="bb-kicker" x="880.3" y="537" text-anchor="middle">STATE</text>
+<text class="bb-node-title" x="880.3" y="556" text-anchor="middle">Ready</text>
+</g>
+<g class="iso-tag map-item cat-rust" data-for="dispatched" data-traces="happy rework" pointer-events="none">
+<rect class="iso-tag-bg" x="545.2" y="676.5" width="131.4" height="42" rx="3"/>
+<circle class="bb-mark" cx="582.7" cy="689" r="3"/>
+<text class="bb-kicker" x="610.9" y="692.5" text-anchor="middle">STATE</text>
+<text class="bb-node-title" x="610.9" y="711.5" text-anchor="middle">Dispatched</text>
+</g>
+<g class="iso-tag map-item cat-mustard" data-for="blocked" pointer-events="none">
+<rect class="iso-tag-bg" x="1144.2" y="725.3" width="179.9" height="42" rx="3"/>
+<circle class="bb-mark" cx="1149.2" cy="737.8" r="3"/>
+<text class="bb-kicker" x="1234.1" y="741.3" text-anchor="middle">STATE<tspan class="bb-finding-inline"> · ▲ AMBIGUOUS</tspan></text>
+<text class="bb-node-title" x="1234.1" y="760.3" text-anchor="middle">Blocked</text>
+</g>
+<g class="iso-tag map-item cat-peach" data-for="review" data-traces="happy rework" pointer-events="none">
+<rect class="iso-tag-bg" x="281.2" y="832" width="120.9" height="42" rx="3"/>
+<circle class="bb-mark" cx="313.3" cy="844.5" r="3"/>
+<text class="bb-kicker" x="341.6" y="848" text-anchor="middle">STATE</text>
+<text class="bb-node-title" x="341.6" y="867" text-anchor="middle">In review</text>
+</g>
+<g class="iso-tag map-item cat-rust" data-for="lease" pointer-events="none">
+<rect class="iso-tag-bg" x="878" y="880.8" width="173.6" height="42" rx="3"/>
+<circle class="bb-mark" cx="883.9" cy="893.3" r="3"/>
+<text class="bb-kicker" x="964.8" y="896.8" text-anchor="middle">STATE<tspan class="bb-finding-inline"> · ▲ DEAD END</tspan></text>
+<text class="bb-node-title" x="964.8" y="915.8" text-anchor="middle">Awaiting lease</text>
+</g>
+<g class="iso-tag map-item" data-for="merged" data-traces="happy" pointer-events="none"><text class="bb-copy iso-label-knockout" x="72.2" y="1038.5" text-anchor="middle">Merged</text></g>
+<g class="bb-legend" aria-label="Legend"><path class="bb-rule" d="M 40 1100 H 1536"/><circle class="bb-mark cat-sage" cx="52" cy="1118" r="4"/><text class="bb-legend-text" x="64" y="1122">Planning</text><circle class="bb-mark cat-rust" cx="136.6" cy="1118" r="4"/><text class="bb-legend-text" x="148.6" y="1122">Workers</text><circle class="bb-mark cat-peach" cx="214.875" cy="1118" r="4"/><text class="bb-legend-text" x="226.875" y="1122">Review</text><circle class="bb-mark cat-mustard" cx="286.825" cy="1118" r="4"/><text class="bb-legend-text" x="298.825" y="1122">Outcome</text></g>
+</svg>

@@ -79,6 +79,10 @@ brew install librsvg webp
 
 HTML includes packaged Geist Sans and needs no font installation. The bundled Geist Sans v1.9.2 fonts use the SIL Open Font License 1.1 in `fonts/geist/OFL.txt`; the package remains MIT-licensed.
 
+Default HTML uses sibling `.viewer.css`, `.viewer.js`, and three `.minimap.*.svg` palette images, plus `fonts.css` and its WOFF2 files. Keep those files together when copying or serving a page. This supports a strict CSP that allows only same-origin style, script, font, and image. The minimap, theme controls, and browser exports use these same-origin assets. See [the HTML asset design](docs/html-assets.md).
+
+`--embed-font` HTML remains opt-in and includes an inline font style and a data font URL. It does not satisfy `style-src 'self'; font-src 'self'`; use the default packaged `fonts.css` path for that policy. Self-contained `composition.*.html` attachments also retain inline resources and are not strict-CSP documents.
+
 Optionally install Geist Sans for SVG/raster embedding with `--embed-font`:
 
 ```sh

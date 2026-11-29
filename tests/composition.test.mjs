@@ -15,7 +15,10 @@ const input = JSON.parse(readFileSync(inputFile, "utf8"));
 const cli = path.join(root, "bin/bowerbird.mjs");
 const run = (...args) => spawnSync(process.execPath, [cli, ...args], { cwd: root, encoding: "utf8" });
 const sha = "0123456789abcdef0123456789abcdef01234567";
-const styles = (html) => [...html.matchAll(/<style>([\s\S]*?)<\/style>/g)].map((m) => m[1]);
+const styles = (html, dir) => [
+  ...[...html.matchAll(/<style>([\s\S]*?)<\/style>/g)].map((m) => m[1]),
+  ...[...html.matchAll(/<link rel="stylesheet" href="([^"]+\.viewer\.css)">/g)].map((m) => readFileSync(path.join(dir, m[1]), "utf8")),
+];
 const text = (file) => readFileSync(file, "utf8");
 
 // Why: the same input must produce the package's ordinary page CSS and accent.
@@ -30,13 +33,14 @@ test("composition page styles and accent equal ordinary bowerbird render", () =>
     for (const view of ["flat", "iso"]) {
       const actual = text(path.join(out, `${name}.${view}.html`));
       const expected = text(path.join(reference, `${name}.${view}.html`));
-      const check = (candidate) => assert.deepEqual(styles(candidate), styles(expected));
-      check(actual);
-      assert.match(actual, /--accent:/);
-      assert.ok(actual.includes(`--accent:${loadTheme("light").categories.sage}`));
+      const actualStyles = styles(actual, out);
+      const check = (candidate) => assert.deepEqual(candidate, styles(expected, reference));
+      check(actualStyles);
+      assert.match(actualStyles.join("\n"), /--accent:/);
+      assert.ok(actualStyles.join("\n").includes(`--accent:${loadTheme("light").categories.sage}`));
       for (const id of ["theme", "export", "minimap", "zoom-fit", "drawer"]) assert.match(actual, new RegExp(`id="${id}"`));
       // Deliberate break: changing one page colour rule must fail byte parity.
-      assert.throws(() => check(actual.replace("--accent:", "--accent:changed-")));
+      assert.throws(() => check(actualStyles.map((css) => css.replace("--accent:", "--accent:changed-"))));
     }
   }
 });
@@ -190,7 +194,7 @@ test("standalone composition embeds all group renders, keeps style parity and ha
   const out = mkdtempSync(path.join(os.tmpdir(), "bb-composition-"));
   assert.equal(run("composition", inputFile, "--out", out, "--input-sha", sha).status, 0);
   const check = (page, view) => {
-    assert.deepEqual(styles(page), styles(text(path.join(out, `overview.${view}.html`))));
+    assert.deepEqual(styles(page), styles(text(path.join(out, `overview.${view}.html`)), out));
     assert.match(page, new RegExp(`<meta name="bowerbird-input-sha" content="${sha}">`));
     assert.match(page, /id="composition-back"[^>]*>Back to overview<\/button>/);
     assert.match(page, /id="composition-frame"/);
@@ -201,7 +205,7 @@ test("standalone composition embeds all group renders, keeps style parity and ha
     assert.deepEqual(Object.keys(pages).sort(), input.composition.groups.map((group) => group.id).sort());
     for (const group of input.composition.groups) {
       const inner = pages[group.id];
-      assert.deepEqual(styles(inner), styles(text(path.join(out, `group-${group.id}.${view}.html`))));
+      assert.deepEqual(styles(inner), styles(text(path.join(out, `group-${group.id}.${view}.html`)), out));
       assert.match(inner, new RegExp(`data-id="${group.id === "author" ? "agent" : group.id === "engine" ? "model" : "html"}"`));
       assert.doesNotMatch(inner, /href="(?:overview|group-[^"/]+)\.(?:iso|flat)\.html"/);
     }

@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1633 806" width="1633" height="806" role="img" aria-labelledby="bb-t bb-d">
+<title id="bb-t">Same-origin HTML assets</title><desc id="bb-d">The renderer supplies one staged bundle; the viewer selects a static image palette.</desc>
+<style>
+text{font-family:Geist,"Geist Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums}
+.bb-title{font-size:36px;font-weight:300;letter-spacing:-.015em}
+.bb-subtitle{font-size:14px;font-weight:400}
+.bb-kicker-top{font-size:10.5px;font-weight:500;letter-spacing:2.6px}
+.bb-meta{font-size:11px;font-weight:400;letter-spacing:.03em}
+.bb-meter-big{font-size:42px;font-weight:300;letter-spacing:-.02em}
+.bb-meter-unit{font-size:17px;font-weight:300}
+.bb-meter-track{stroke-width:1;fill:none}
+.bb-meter-solid,.bb-meter-part{stroke-width:3;fill:none}
+.bb-meter-part{stroke-dasharray:2 3}
+.bb-rule{stroke-width:1;fill:none}
+.bb-zone{stroke-width:1}
+.bb-zone-kicker{font-size:10.5px;font-weight:500;letter-spacing:2.6px}
+.bb-zone-title{font-size:21px;font-weight:400;letter-spacing:-.005em}
+.bb-zone-sub{font-size:11.5px}
+.bb-node-box{stroke-width:1}
+.bb-node.status-planned .bb-node-box{stroke-dasharray:4 4}
+.bb-kicker{font-size:10.5px;font-weight:500;letter-spacing:2.4px}
+.bb-node-title{font-size:17px;font-weight:500;letter-spacing:-.005em}
+.bb-copy{font-size:13.5px;font-weight:400}
+.bb-hint{font-size:11.5px;font-weight:400;letter-spacing:.02em}
+.bb-status-text{font-size:9.5px;font-weight:600;letter-spacing:1.9px}
+.bb-dot{stroke-width:1.1;fill:none}
+.bb-edge{fill:none;stroke-width:1.25;stroke-linejoin:round;stroke-linecap:round}
+.bb-edge.control{stroke-dasharray:3 4}
+.bb-edge.failure{stroke-dasharray:.1 4.5;stroke-width:1.8}
+.bb-edge.is-planned{opacity:.4}
+.bb-label{font-size:11.5px;font-weight:500;letter-spacing:.02em;paint-order:stroke;stroke-width:6px;stroke-linejoin:round}
+.bb-legend-text{font-size:12px;font-weight:400}
+.bb-finding-text{font-size:9px;font-weight:600;letter-spacing:1.6px}
+.iso-face{stroke-width:.8;stroke-linejoin:round}
+.bb-node.status-planned .iso-face{fill:none;stroke-dasharray:4 4;stroke-width:1}
+.iso-hatch line{stroke-width:.8;opacity:.45}
+.iso-label-knockout{paint-order:stroke;stroke-width:6px;stroke-linejoin:round}
+.bb-canvas{fill:#fbf9f6}
+.bb-title,.bb-zone-title,.bb-node-title,.bb-meter-big,.bb-meter-unit{fill:#2f2a27}
+.bb-subtitle,.bb-copy,.bb-hint,.bb-legend-text,.bb-meta,.bb-kicker,.bb-zone-kicker,.bb-kicker-top,.bb-zone-sub{fill:#716961}
+.bb-rule,.bb-meter-track{stroke:#dcdad7}
+.bb-meter-solid{stroke:#2f2a27}
+.bb-meter-part{stroke:#716961}
+.bb-zone{fill:#f5f3f0;stroke:#dcdad7}
+.bb-node-box{fill:#fffdfa;stroke:#dcdad7}
+.bb-node.status-planned .bb-node-box{fill:none;stroke:#c2bfbc}
+.bb-node.status-planned .bb-node-title{fill:#716961}
+.bb-status-text{fill:#716961}
+.bb-status.is-implemented .bb-status-text{fill:#716961}
+.bb-dot{stroke:#716961}
+.bb-dot-fill{fill:#716961}
+.bb-status.is-implemented .bb-dot{stroke:#2f2a27}
+.bb-status.is-implemented .bb-dot-fill{fill:#2f2a27}
+.bb-edge.data{stroke:#888079}
+.bb-edge.control{stroke:#747c86}
+.bb-edge.failure{stroke:#9b4a36}
+.bb-arrow.data{fill:#888079}
+.bb-arrow.control{fill:#747c86}
+.bb-arrow.failure{fill:#9b4a36}
+.bb-label,.iso-label-knockout{stroke:#fbf9f6}
+.bb-label.data{fill:#716961}
+.bb-label.control{fill:#4c535c}
+.bb-label.failure{fill:#9b4a36}
+.bb-flow{stroke:#2f2a27;stroke-opacity:.55}
+.bb-finding-text,.bb-finding-inline{fill:#9b4a36}
+.bb-node.has-finding .bb-node-box{stroke:#9b4a36}
+.bb-pseudo-fill{fill:#2f2a27}
+.bb-pseudo-ring{fill:#fbf9f6;stroke:#2f2a27;stroke-width:1.3}
+.bb-pseudo-choice{fill:#fffdfa}
+.bb-node.is-selected .bb-node-box,.bb-node[tabindex]:focus .bb-node-box{stroke:#2f2a27}
+.cat-sage .bb-mark,.bb-mark.cat-sage{fill:#427f61}
+.cat-slate .bb-mark,.bb-mark.cat-slate{fill:#4a5c73}
+@media (prefers-color-scheme:dark){
+.bb-canvas{fill:#1a1816}
+.bb-title,.bb-zone-title,.bb-node-title,.bb-meter-big,.bb-meter-unit{fill:#ead1b5}
+.bb-subtitle,.bb-copy,.bb-hint,.bb-legend-text,.bb-meta,.bb-kicker,.bb-zone-kicker,.bb-kicker-top,.bb-zone-sub{fill:#b09080}
+.bb-rule,.bb-meter-track{stroke:#35302b}
+.bb-meter-solid{stroke:#ead1b5}
+.bb-meter-part{stroke:#b09080}
+.bb-zone{fill:#1f1c19;stroke:#35302b}
+.bb-node-box{fill:#272421;stroke:#35302b}
+.bb-node.status-planned .bb-node-box{fill:none;stroke:#4c443c}
+.bb-node.status-planned .bb-node-title{fill:#b09080}
+.bb-status-text{fill:#b09080}
+.bb-status.is-implemented .bb-status-text{fill:#b09080}
+.bb-dot{stroke:#b09080}
+.bb-dot-fill{fill:#b09080}
+.bb-status.is-implemented .bb-dot{stroke:#ead1b5}
+.bb-status.is-implemented .bb-dot-fill{fill:#ead1b5}
+.bb-edge.data{stroke:#958574}
+.bb-edge.control{stroke:#6b737e}
+.bb-edge.failure{stroke:#c27a5c}
+.bb-arrow.data{fill:#958574}
+.bb-arrow.control{fill:#6b737e}
+.bb-arrow.failure{fill:#c27a5c}
+.bb-label,.iso-label-knockout{stroke:#1a1816}
+.bb-label.data{fill:#b09080}
+.bb-label.control{fill:#a4a8ae}
+.bb-label.failure{fill:#c27a5c}
+.bb-flow{stroke:#ead1b5;stroke-opacity:.55}
+.bb-finding-text,.bb-finding-inline{fill:#c27a5c}
+.bb-node.has-finding .bb-node-box{stroke:#c27a5c}
+.bb-pseudo-fill{fill:#ead1b5}
+.bb-pseudo-ring{fill:#1a1816;stroke:#ead1b5;stroke-width:1.3}
+.bb-pseudo-choice{fill:#272421}
+.bb-node.is-selected .bb-node-box,.bb-node[tabindex]:focus .bb-node-box{stroke:#ead1b5}
+.cat-sage .bb-mark,.bb-mark.cat-sage{fill:#7fbd9e}
+.cat-sage .bb-kicker,.cat-sage .bb-zone-kicker{fill:#89b498}
+.cat-sage .bb-node-box{fill:#353c35;stroke:#475b4e}
+.cat-sage.status-planned .bb-node-box{fill:none;stroke:#476253}
+.bb-zone.cat-sage{fill:#212420;stroke:#344339}
+.cat-slate .bb-mark,.bb-mark.cat-slate{fill:#7a92ae}
+.cat-slate .bb-kicker,.cat-slate .bb-zone-kicker{fill:#8592a5}
+.cat-slate .bb-node-box{fill:#343638;stroke:#454c54}
+.cat-slate.status-planned .bb-node-box{fill:none;stroke:#454f5a}
+.bb-zone.cat-slate{fill:#212121;stroke:#33383e}
+}</style>
+<defs><marker id="bb-arrow-data" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="bb-arrow data" d="M 0 1 L 10 5 L 0 9 z"/></marker><marker id="bb-arrow-control" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="bb-arrow control" d="M 0 1 L 10 5 L 0 9 z"/></marker><marker id="bb-arrow-failure" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="bb-arrow failure" d="M 0 1 L 10 5 L 0 9 z"/></marker></defs>
+<rect class="bb-canvas" x="0" y="0" width="1633" height="806"/>
+<text class="bb-title" x="40" y="100">Same-origin HTML assets</text>
+<text class="bb-subtitle" x="40" y="130">The renderer supplies one staged bundle; the viewer selects a static image palette.</text>
+<g class="bb-edges">
+<path class="bb-edge data map-item" d="M 386.9 450 L 532.7 450" marker-end="url(#bb-arrow-data)" data-from="bundle" data-to="html"/>
+<path class="bb-edge data map-item" d="M 788.7 418.8 L 912.6 418.8 Q 918.6 418.8 918.6 412.8 L 918.6 256 Q 918.6 250 924.6 250 L 934.6 250" marker-end="url(#bb-arrow-data)" data-from="html" data-to="css"/>
+<path class="bb-edge control map-item" d="M 788.7 450 L 934.6 450" marker-end="url(#bb-arrow-control)" data-from="html" data-to="js"/>
+<path class="bb-edge data map-item" d="M 788.7 481.2 L 912.6 481.2 Q 918.6 481.2 918.6 487.2 L 918.6 644 Q 918.6 650 924.6 650 L 934.6 650" marker-end="url(#bb-arrow-data)" data-from="html" data-to="fonts"/>
+<path class="bb-edge data map-item" d="M 1190.6 450 L 1336.4 450" marker-end="url(#bb-arrow-data)" data-from="js" data-to="images"/>
+<g class="bb-edge-label map-item"><text class="bb-label data" x="459.8" y="453.6" text-anchor="middle">stage</text></g>
+<g class="bb-edge-label map-item"><text class="bb-label data" x="853.6" y="422.4" text-anchor="middle">stylesheet</text></g>
+<g class="bb-edge-label map-item"><text class="bb-label control" x="861.6" y="453.6" text-anchor="middle">defer</text></g>
+<g class="bb-edge-label map-item"><text class="bb-label data" x="853.6" y="484.8" text-anchor="middle">stylesheet</text></g>
+<g class="bb-edge-label map-item"><text class="bb-label data" x="1263.5" y="453.6" text-anchor="middle">select palette</text></g>
+</g>
+<g class="bb-node map-item cat-sage" data-id="bundle">
+<rect class="bb-node-box" x="130.9" y="372" width="256" height="156" rx="7"/>
+<circle class="bb-mark" cx="156.9" cy="398" r="4"/>
+<text class="bb-node-title" x="152.9" y="430">Render bundle</text>
+<text class="bb-copy" x="152.9" y="455">HTML and sibling assets</text>
+</g>
+<g class="bb-node map-item cat-slate" data-id="html">
+<rect class="bb-node-box" x="532.7" y="372" width="256" height="156" rx="7"/>
+<circle class="bb-mark" cx="558.7" cy="398" r="4"/>
+<text class="bb-node-title" x="554.7" y="430">Interactive HTML</text>
+<text class="bb-copy" x="554.7" y="455">SVG geometry and details</text>
+</g>
+<g class="bb-node map-item cat-slate" data-id="css">
+<rect class="bb-node-box" x="934.6" y="172" width="256" height="156" rx="7"/>
+<circle class="bb-mark" cx="960.6" cy="198" r="4"/>
+<text class="bb-node-title" x="956.6" y="230">External styles</text>
+<text class="bb-copy" x="956.6" y="255">Page and SVG palettes</text>
+</g>
+<g class="bb-node map-item cat-slate" data-id="js">
+<rect class="bb-node-box" x="934.6" y="372" width="256" height="156" rx="7"/>
+<circle class="bb-mark" cx="960.6" cy="398" r="4"/>
+<text class="bb-node-title" x="956.6" y="430">External script</text>
+<text class="bb-copy" x="956.6" y="455">Controls and palettes</text>
+</g>
+<g class="bb-node map-item cat-slate" data-id="images">
+<rect class="bb-node-box" x="1336.4" y="372" width="256" height="156" rx="7"/>
+<circle class="bb-mark" cx="1362.4" cy="398" r="4"/>
+<text class="bb-node-title" x="1358.4" y="430">Static SVG images</text>
+<text class="bb-copy" x="1358.4" y="455">Dark, light, light-filled</text>
+</g>
+<g class="bb-node map-item cat-slate" data-id="fonts">
+<rect class="bb-node-box" x="934.6" y="572" width="256" height="156" rx="7"/>
+<circle class="bb-mark" cx="960.6" cy="598" r="4"/>
+<text class="bb-node-title" x="956.6" y="630">Packaged fonts</text>
+<text class="bb-copy" x="956.6" y="655">fonts.css and Geist WOFF2</text>
+</g>
+<g class="bb-legend" aria-label="Legend"><path class="bb-rule" d="M 40 754 H 1593"/><circle class="bb-mark cat-sage" cx="44" cy="772" r="4"/><text class="bb-legend-text" x="56" y="776">Renderer</text><circle class="bb-mark cat-slate" cx="128.6" cy="772" r="4"/><text class="bb-legend-text" x="140.6" y="776">Browser resource</text><path class="bb-edge data" d="M 259.79999999999995 772 L 281.79999999999995 772"/><text class="bb-legend-text" x="289.79999999999995" y="776">Data flow</text><path class="bb-edge control" d="M 364.72499999999997 772 L 386.72499999999997 772"/><text class="bb-legend-text" x="394.72499999999997" y="776">Control flow</text></g>
+</svg>

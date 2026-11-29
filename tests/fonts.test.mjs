@@ -37,7 +37,10 @@ test("default CLI HTML ships portable Geist assets independently of cwd", () => 
     for (const page of pages) {
       const html = readFileSync(path.join(out, page), "utf8");
       assert.match(html, /<link rel="stylesheet" href="fonts\.css">/);
-      assert.doesNotMatch(html, /fonts.googleapis.com|fonts.gstatic.com|data:font/);
+      assert.doesNotMatch(html, /fonts.googleapis.com|fonts.gstatic.com|data:font|data:image|<style\b|<script(?![^>]*\bsrc=)|\sstyle\s*=|\son[a-z]+\s*=/i);
+      for (const [, url] of html.matchAll(/(?:href|src)="([^"#]+\.(?:css|js|svg))"/g)) {
+        assert.ok(readdirSync(out).includes(decodeURIComponent(url)), url);
+      }
     }
   } finally { rmSync(out, { recursive: true, force: true }); }
 });
@@ -49,7 +52,10 @@ test("committed gallery pages have matching local font assets", () => {
     for (const name of readdirSync(dir).filter((name) => name.endsWith(".html"))) {
       const html = readFileSync(path.join(dir, name), "utf8");
       assert.match(html, /<link rel="stylesheet" href="fonts\.css">/);
-      assert.doesNotMatch(html, /fonts.googleapis.com|fonts.gstatic.com/);
+      assert.doesNotMatch(html, /fonts.googleapis.com|fonts.gstatic.com|data:font|data:image|<style\b|<script(?![^>]*\bsrc=)|\sstyle\s*=|\son[a-z]+\s*=/i);
+      for (const [, url] of html.matchAll(/(?:href|src)="([^"#]+\.(?:css|js))"/g)) {
+        assert.ok(readdirSync(dir).includes(decodeURIComponent(url)), url);
+      }
       pages++;
     }
     for (const name of [...Object.keys(files), "fonts.css"]) {
@@ -81,7 +87,8 @@ test("CLI embed-font remains an opt-in data URL without a CDN", () => {
     const html = readFileSync(path.join(out, "bowerbird.html"), "utf8");
     assert.match(html, /data:font\/woff2;base64,/);
     assert.doesNotMatch(html, /fonts.googleapis.com|fonts.gstatic.com|href="fonts\.css"/);
-    assert.deepEqual(readdirSync(out), ["bowerbird.html"]);
+    assert.equal(readdirSync(out).filter((name) => name.startsWith("bowerbird.")).length, 6);
+    assert.ok(!readdirSync(out).includes("fonts.css"));
   } finally { rmSync(out, { recursive: true, force: true }); }
 });
 

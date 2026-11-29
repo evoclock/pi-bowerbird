@@ -1,0 +1,20 @@
+{
+  "schema": "bowerbird/v1",
+  "meta": { "title": "Same-origin HTML assets", "subtitle": "The renderer supplies one staged bundle; the viewer selects a static image palette.", "animation": "static" },
+  "categories": { "sage": { "label": "Renderer" }, "slate": { "label": "Browser resource" } },
+  "nodes": [
+    { "id": "bundle", "at": [0, 1], "title": "Render bundle", "lines": ["HTML and sibling assets"], "category": "sage", "details": "[Renderer](lib/render-html.mjs) returns HTML and an asset map. [Build](lib/export.mjs) stages all files before publication." },
+    { "id": "html", "at": [1, 1], "title": "Interactive HTML", "lines": ["SVG geometry and details"], "category": "slate", "details": "No inline styles or scripts in default HTML. [Browser verification](tests/browser.test.mjs)." },
+    { "id": "css", "at": [2, 0], "title": "External styles", "lines": ["Page and SVG palettes"], "category": "slate", "details": "[Style extraction](lib/render-html.mjs) preserves both themes and light flat fill selectors." },
+    { "id": "js", "at": [2, 1], "title": "External script", "lines": ["Controls and palettes"], "category": "slate", "details": "[Client script](lib/render-html.mjs) retains navigation, theme controls, and export." },
+    { "id": "images", "at": [3, 1], "title": "Static SVG images", "lines": ["Dark, light, light-filled"], "category": "slate", "details": "The minimap and browser exports share same-origin images. [Bounded model](docs/models/HtmlAssets.tla)." },
+    { "id": "fonts", "at": [2, 2], "title": "Packaged fonts", "lines": ["fonts.css and Geist WOFF2"], "category": "slate", "details": "[Font assets](fonts/geist/fonts.css) remain the default; embedded fonts are opt-in." }
+  ],
+  "edges": [
+    { "from": "bundle", "to": "html", "kind": "data", "label": "stage" },
+    { "from": "html", "to": "css", "kind": "data", "label": "stylesheet" },
+    { "from": "html", "to": "js", "kind": "control", "label": "defer" },
+    { "from": "html", "to": "fonts", "kind": "data", "label": "stylesheet" },
+    { "from": "js", "to": "images", "kind": "data", "label": "select palette" }
+  ]
+}

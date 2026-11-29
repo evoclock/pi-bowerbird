@@ -6,6 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
+- Write default HTML styles, scripts, and theme-specific minimap images as sibling files for a strict CSP that allows only same-origin style, script, font, and image. Keep standalone SVG styles and opt-in font embedding; mechanically externalize the committed gallery without regenerating diagram markup.
 - Bundle Geist Sans WOFF2 fonts and their OFL license. HTML and the committed gallery use local font assets instead of a font CDN; `--embed-font` remains opt-in.
 
 ## [0.3.2] - 2026-11-22

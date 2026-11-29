@@ -7,7 +7,7 @@ import { spawnSync } from "node:child_process";
 import { normalise } from "../lib/model.mjs";
 import { layout } from "../lib/layout.mjs";
 import { renderSvg } from "../lib/render-svg.mjs";
-import { renderHtml } from "../lib/render-html.mjs";
+import { renderHtml, renderHtmlBundle } from "../lib/render-html.mjs";
 import { isoLayout, renderIsoSvg } from "../lib/render-iso.mjs";
 import { loadTheme } from "../lib/themes.mjs";
 import { markdown } from "../lib/markdown.mjs";
@@ -115,12 +115,13 @@ test("HTML keeps details as real <details> cards and rewrites repo links", () =>
 
 test("HTML client script is valid JavaScript", () => {
   const m = load();
-  const html = renderHtml(m, layout(m), { light, dark, basename: "bowerbird" });
-  const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((x) => x[1]);
-  assert.equal(scripts.length, 1);
-  assert.doesNotThrow(() => new vm.Script(scripts[0]));
-  const data = html.match(/<script type="application\/json" id="bb-standalone-css">([\s\S]*?)<\/script>/)[1];
-  assert.deepEqual(Object.keys(JSON.parse(data)).sort(), ["dark", "light", "lightFilled"]);
+  const { html, assets } = renderHtmlBundle(m, layout(m), { light, dark, basename: "bowerbird" });
+  assert.match(html, /<script src="bowerbird\.viewer\.js" defer><\/script>/);
+  assert.doesNotThrow(() => new vm.Script(assets["bowerbird.viewer.js"]));
+  assert.doesNotMatch(html, /<script(?![^>]*\bsrc=)|<style\b|\sstyle\s*=|\son[a-z]+\s*=|data:image|data:font/i);
+  assert.match(assets["bowerbird.viewer.css"], /html\[data-theme=dark\]/);
+  assert.match(assets["bowerbird.viewer.css"], /html\[data-theme=light\]\[data-light-flat-fill=filled\]/);
+  for (const variant of ["dark", "light", "light-filled"]) assert.match(assets[`bowerbird.minimap.${variant}.svg`], /<svg/);
 });
 
 test("HTML ships navigation: zoom, fit, fullscreen, minimap", () => {
@@ -174,7 +175,7 @@ test("build and CLI render default to dual output and honor explicit view", asyn
   const file = fileURLToPath(new URL("../examples/bowerbird.bower.json", import.meta.url));
   const result = await build(file, { outDir: out, formats: ["html", "svg"] });
   for (const view of ["flat", "iso"]) for (const ext of ["html", "dark.svg", "light.svg"]) assert.ok(existsSync(`${out}/bowerbird.${view}.${ext}`), `${view}.${ext}`);
-  assert.equal(result.written.length, 13);
+  assert.equal(result.written.length, 23);
   assert.match(embedSnippets(file, { outDir: out, repoRoot: out }), /bowerbird.flat.dark.svg/);
   assert.match(embedSnippets(file, { outDir: out, repoRoot: out }), /bowerbird.iso.html/);
   const cli = spawnSync(process.execPath, [fileURLToPath(new URL("../bin/bowerbird.mjs", import.meta.url)), "render", file, "--out", out, "--formats", "svg", "--light-flat-fill", "filled"], { encoding: "utf8" });
