@@ -5,9 +5,11 @@ All notable changes to `@evoclock/pi-bowerbird` are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.3] - 2026-11-29
+
 ### Changed
-- Write default HTML styles, scripts, and theme-specific minimap images as sibling files for a strict CSP that allows only same-origin style, script, font, and image. Keep standalone SVG styles and opt-in font embedding; mechanically externalize the committed gallery without regenerating diagram markup.
-- Bundle Geist Sans WOFF2 fonts and their OFL license. HTML and the committed gallery use local font assets instead of a font CDN; `--embed-font` remains opt-in.
+- Write default HTML styles, scripts, and theme-specific minimap images as sibling files for a strict CSP that allows only same-origin style, script, font, and image. Keep standalone SVG styles and opt-in font embedding; mechanically externalize the committed gallery without regenerating diagram markup ([#44](https://github.com/evoclock/pi-bowerbird/pull/44)).
+- Bundle Geist Sans WOFF2 fonts and their OFL license. HTML and the committed gallery use local font assets instead of a font CDN; `--embed-font` remains opt-in ([#43](https://github.com/evoclock/pi-bowerbird/pull/43)).
 
 ## [0.3.2] - 2026-11-22
 
@@ -69,6 +71,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - Theme-aware isometric architecture example and Pi npm package install docs (see [v0.1.1 release](https://github.com/evoclock/pi-bowerbird/releases/tag/v0.1.1)).
 
+[0.3.3]: https://github.com/evoclock/pi-bowerbird/compare/v0.3.2...v0.3.3
+[0.3.2]: https://github.com/evoclock/pi-bowerbird/compare/v0.3.1...v0.3.2
 [0.3.1]: https://github.com/evoclock/pi-bowerbird/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/evoclock/pi-bowerbird/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/evoclock/pi-bowerbird/compare/v0.1.2...v0.2.0
