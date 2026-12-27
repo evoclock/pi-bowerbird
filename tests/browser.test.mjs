@@ -55,7 +55,9 @@ async function withBrowser(fn) {
 }
 
 test("reading scale preserves the text floor and Fit remains an explicit overview", { skip: !existsSync(CHROME) && "Chrome not installed" }, async () => {
-  const dir = mkdtempSync(path.join(repo, "deprecated", "reading-scale-"));
+  const scratch = path.join(repo, "deprecated");
+  mkdirSync(scratch, { recursive: true });
+  const dir = mkdtempSync(path.join(scratch, "reading-scale-"));
   const input = path.join(repo, "examples", "bowerbird.bower.json");
   const pages = [];
   try {
