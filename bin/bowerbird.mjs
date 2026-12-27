@@ -115,7 +115,7 @@ async function main(argv) {
         if (err.receipt) console.log(JSON.stringify(err.receipt, null, 2));
         throw err;
       }
-      for (const w of r.warnings) console.error(`warning [${w.code}] ${w.message}`);
+      for (const w of [...r.warnings, ...r.notices]) console.error(`warning [${w.code}] ${w.message}`);
       for (const p of r.written) console.log(path.relative(process.cwd(), p));
       return 0;
     }

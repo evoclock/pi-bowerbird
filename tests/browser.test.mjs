@@ -5,7 +5,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
-import { copyFileSync, existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync } from "node:fs";
+import { copyFileSync, existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { rm } from "node:fs/promises";
 import os from "node:os";
 import { createServer } from "node:http";
@@ -54,6 +54,59 @@ async function withBrowser(fn) {
   }
 }
 
+test("reading scale preserves the text floor and Fit remains an explicit overview", { skip: !existsSync(CHROME) && "Chrome not installed" }, async () => {
+  const dir = mkdtempSync(path.join(repo, "deprecated", "reading-scale-"));
+  const input = path.join(repo, "examples", "bowerbird.bower.json");
+  const pages = [];
+  try {
+    for (const view of ["flat", "iso"]) for (const direction of ["LR", "TD"]) for (const style of ["restrained", "expressive"]) {
+      const outDir = path.join(dir, `${view}-${direction}-${style}`);
+      const { notices } = await build(input, { outDir, formats: ["html"], view, direction, style, defaultTheme: "light", lightFlatFill: "filled" });
+      pages.push({ url: `file://${outDir}/bowerbird.html`, warning: notices?.find((w) => w.code === "text-below-fit-floor") });
+    }
+    const small = path.join(dir, "small.bower.json");
+    writeFileSync(small, JSON.stringify({ schema: "bowerbird/v1", meta: { title: "Small" }, nodes: [{ id: "one", at: [0, 0], type: "Node", title: "One", lines: ["Short copy"] }], edges: [] }));
+    const smallBuild = await build(small, { outDir: dir, formats: ["html", "svg"], view: "flat", defaultTheme: "light", lightFlatFill: "filled" });
+    assert.ok(!smallBuild.notices?.some((w) => w.code === "text-below-fit-floor"));
+    pages.push({ url: `file://${dir}/small.html`, fits: true });
+    await withBrowser(async (send) => {
+      const evaluate = async (expression) => {
+        const { result } = await send("Runtime.evaluate", { expression, returnByValue: true, awaitPromise: true });
+        assert.equal(result.exceptionDetails, undefined, JSON.stringify(result.exceptionDetails));
+        return result.result.value;
+      };
+      await send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 720, deviceScaleFactor: 1, mobile: false });
+      for (const { url, warning, fits } of pages) {
+        const loaded = send.events.length;
+        await send("Page.navigate", { url });
+        for (let i = 0; i < 100 && !send.events.slice(loaded).some((e) => e.method === "Page.loadEventFired"); i++) await sleep(20);
+        const metrics = `(() => {
+          const svg = document.querySelector('#viewport svg');
+          const size = (selector) => Math.min(...Array.from(svg.querySelectorAll(selector), (text) => parseFloat(getComputedStyle(text).fontSize) * Math.hypot(text.getScreenCTM().c, text.getScreenCTM().d)));
+          const overlaps = [...svg.querySelectorAll('.iso-tag,.bb-zone-group')].some((group) => {
+            const [first, second] = group.querySelectorAll('text');
+            if (!second) return false;
+            const a = first.getBBox(), b = second.getBBox();
+            return a.y + a.height > b.y + 1;
+          });
+          return { title: size('text.bb-title,text.bb-node-title,text.bb-zone-title'), info: size('text:not(.bb-title,.bb-node-title,.bb-zone-title),text tspan.bb-meter-unit,text tspan.bb-meter-big'), filled: document.documentElement.dataset.lightFlatFill, minimap: getComputedStyle(document.querySelector('#minimap')).pointerEvents !== 'none', overlaps };
+        })()`;
+        const reading = await evaluate(metrics);
+        assert.equal(reading.filled, "filled", url);
+        assert.ok(reading.title >= 18 && reading.info >= 14, `${url}: reading sizes ${JSON.stringify(reading)}`);
+        assert.equal(reading.overlaps, false, `${url}: headings and kickers have separate lines`);
+        assert.equal(reading.minimap, !fits, `${url}: reading mode shows the minimap only when needed`);
+        if (!fits) assert.match(warning?.message ?? "", /1200 × 640/);
+        const overview = await evaluate(`document.querySelector('#zoom-fit').click(); ${metrics}`);
+        if (fits) assert.deepEqual(overview, reading, `${url}: an already readable fit stays fitted`);
+        else assert.ok(overview.title < reading.title && overview.info < reading.info, `${url}: explicit Fit zooms out`);
+      }
+    });
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
 test("viewer controls keep working after panning (flat and iso)", { skip: !existsSync(CHROME) && "Chrome not installed" }, async () => {
   const scratch = path.join(repo, "deprecated");
   mkdirSync(scratch, { recursive: true });
@@ -81,6 +134,7 @@ test("viewer controls keep working after panning (flat and iso)", { skip: !exist
     for (const page of pages) {
       await send("Page.navigate", { url: `file://${page}` });
       await sleep(1200);
+      await click("#zoom-fit");
       const fitted = await state();
       const stage = await centre("#stage");
       await click("#zoom-in");
