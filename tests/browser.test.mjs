@@ -310,7 +310,12 @@ test("default viewer works under a strict same-origin CSP at desktop and mobile 
             HTMLAnchorElement.prototype.click = function () { exportClicks.push({ href: this.href, name: this.download }); };
             const originalToBlob = HTMLCanvasElement.prototype.toBlob;
             HTMLCanvasElement.prototype.toBlob = function (callback, ...args) {
-              return originalToBlob.call(this, blob => { exportBlobs.push({ type: blob?.type, size: blob?.size }); callback(blob); }, ...args);
+              return originalToBlob.call(this, async blob => {
+                const bitmap = await createImageBitmap(blob);
+                exportBlobs.push({ type: blob.type, size: blob.size, pixels: [bitmap.width, bitmap.height] });
+                bitmap.close();
+                callback(blob);
+              }, ...args);
             };
             const select = document.getElementById('export');
             select.value = 'svg'; select.dispatchEvent(new Event('change'));
@@ -322,6 +327,9 @@ test("default viewer works under a strict same-origin CSP at desktop and mobile 
           assert.ok(exports.clicks[0].href.startsWith(origin + "/"));
           assert.deepEqual(exports.blobs.map(blob => blob.type).sort(), ["image/png", "image/webp"]);
           assert.ok(exports.blobs.every(blob => blob.size > 100));
+          const native = await evaluate(`(() => { const { width, height } = document.querySelector('#viewport svg').viewBox.baseVal; return [width, height]; })()`);
+          for (const blob of exports.blobs) assert.deepEqual(blob.pixels, native.map(n => Math.ceil(n * 3)), blob.type);
+          assert.deepEqual(await evaluate(`[...document.querySelectorAll('#export option')].slice(-2).map(o => o.textContent)`), ["PNG (3×)", "WebP (3×)"]);
           assert.deepEqual(await evaluate(`cspViolations`), []);
           const loadedUrls = send.events.filter(event => event.method === "Network.responseReceived").map(event => event.params.response.url);
           assert.ok(loadedUrls.some(url => url.endsWith('/fonts.css')));

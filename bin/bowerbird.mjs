@@ -9,6 +9,7 @@ import path from "node:path";
 import { parseArgs } from "node:util";
 import { build, loadDiagram, basenameOf, FORMATS } from "../lib/export.mjs";
 import { layout } from "../lib/layout.mjs";
+import { DEFAULT_RASTER_SCALE } from "../lib/raster-resolution.mjs";
 import { syncFile } from "../lib/status.mjs";
 import { BowerError } from "../lib/model.mjs";
 import { starter } from "../lib/starter.mjs";
@@ -19,7 +20,7 @@ const HELP = `bowerbird: reproducible HTML/SVG/PNG/WebP architecture diagrams
   bowerbird render <file.bower.json> [--out dir] [--view flat|iso] [--direction LR|TD] [--style restrained|expressive]
                    [--formats html,svg,png,webp] [--dark dark|path]
                    [--light light|path] [--default-theme dark|light] [--light-flat-fill dots|filled]
-                   [--embed-font [path]] [--scale 2] [--repo-root dir]
+                   [--embed-font [path]] [--scale ${DEFAULT_RASTER_SCALE}] [--repo-root dir]
   With no --view (and no meta.view), render writes both <name>.flat.* and <name>.iso.*.
   --view flat or --view iso limits output to one view with <name>.* filenames.
   bowerbird composition <file.bower.json> --out <dir> [--input-sha <40-hex>]\n                                           linked ordinary diagrams for overview and groups\n  bowerbird validate <file> [--strict]     schema + layout checks (strict: warnings fail)
@@ -134,6 +135,7 @@ async function main(argv) {
       if (values.check) return changes.length ? 1 : 0;
       if (values.render) {
         const r = await build(file, clean(renderOpts()));
+        for (const w of r.notices.filter(({ code }) => code === "raster-undersampling")) console.error(`warning [${w.code}] ${w.message}`);
         for (const p of r.written) console.log(path.relative(process.cwd(), p));
       }
       return 0;

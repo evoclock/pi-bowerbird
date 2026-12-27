@@ -49,6 +49,25 @@ test("sequential WebP builds use unique scratch files outside the destination", 
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
+test("CLI raster resolution defaults to 3× and keeps explicit scale without silencing undersampling", () => {
+  const dir = mkdtempSync(path.join(os.tmpdir(), "bowerbird-scale-"));
+  try {
+    const raster = path.join(dir, "rsvg-convert");
+    writeFileSync(raster, `#!/bin/sh\n[ "$1" = "--version" ] && exit 0\nprintf '%s' "$2"\n`);
+    chmodSync(raster, 0o755);
+    const args = [fileURLToPath(new URL("../bin/bowerbird.mjs", import.meta.url)), "render", fileURLToPath(new URL("../examples/bowerbird.bower.json", import.meta.url)), "--out", dir, "--view", "flat"];
+    for (const [scale, expected, warn] of [[null, "3", false], ["1", "1", true], ["1.5", "1.5", true], ["2", "2", false], ["4", "4", false]]) {
+      const r = spawnSync(process.execPath, [...args, "--formats", "png", ...(scale ? ["--scale", scale] : [])], { encoding: "utf8", env: { ...process.env, PATH: dir } });
+      assert.equal(r.status, 0, r.stderr);
+      assert.equal(readFileSync(path.join(dir, "bowerbird.light.png"), "utf8"), expected);
+      assert.equal((r.stderr.match(/warning \[raster-undersampling\]/g) ?? []).length, Number(warn), r.stderr);
+    }
+    const vector = spawnSync(process.execPath, [...args, "--formats", "svg", "--scale", "1"], { encoding: "utf8", env: { ...process.env, PATH: dir } });
+    assert.equal(vector.status, 0, vector.stderr);
+    assert.doesNotMatch(vector.stderr, /raster-undersampling/);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
 const load = () => normalise(JSON.parse(readFileSync(new URL("../examples/bowerbird.bower.json", import.meta.url), "utf8")));
 const dark = loadTheme("dark");
 const light = loadTheme("light");

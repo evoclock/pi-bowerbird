@@ -71,7 +71,9 @@ sfw npm install @evoclock/pi-bowerbird@0.3.3
 sfw npm install https://github.com/evoclock/pi-bowerbird/releases/download/v0.3.3/evoclock-pi-bowerbird-0.3.3.tgz
 ```
 
-PNG and WebP export use `rsvg-convert` and `cwebp`:
+PNG and WebP exports use 3× the diagram’s native dimensions by default. For example, a 1200 × 640 diagram exports at 3600 × 1920 pixels. The viewer’s downloads also use 3×, regardless of zoom or display density. Use `render --scale` to override CLI raster resolution. Values below 2× warn that a 2× display must upscale the image at native diagram size. Higher raster resolution does not change layout or text size.
+
+CLI raster exports use `rsvg-convert` and `cwebp`:
 
 ```sh
 brew install librsvg webp
