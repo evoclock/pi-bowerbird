@@ -71,6 +71,8 @@ sfw npm install @evoclock/pi-bowerbird@0.3.3
 sfw npm install https://github.com/evoclock/pi-bowerbird/releases/download/v0.3.3/evoclock-pi-bowerbird-0.3.3.tgz
 ```
 
+When `meta.grid` is omitted, the renderer removes unused rows and columns without changing `at` cells or spans. It caps automatic gaps at 48 CSS px and wraps long edge labels at word boundaries. An explicit `meta.grid` keeps its existing track spacing and label channels. Dense diagrams and unbroken labels may still need more space. If fitting at 1200 × 640 CSS px would make text too small, the render warning gives the native dimensions. Use that size or split the diagram into composition pages.
+
 PNG and WebP exports use 3× the diagram’s native dimensions by default. For example, a 1200 × 640 diagram exports at 3600 × 1920 pixels. The viewer’s downloads also use 3×, regardless of zoom or display density. Use `render --scale` to override CLI raster resolution. Values below 2× warn that a 2× display must upscale the image at native diagram size. Higher raster resolution does not change layout or text size.
 
 CLI raster exports use `rsvg-convert` and `cwebp`:
